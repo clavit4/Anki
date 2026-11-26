@@ -147,47 +147,63 @@ The third page is **not** third-party — built from scratch in this repo:
   `style.css?v=N` (`../style.css` from inside `games/`) for visual
   consistency with the rest of the site, plus its own small inline
   `<style>` block for the controls `style.css` has no rules for
-  (checkbox rows, the result box). Every input is a plain `<input
-  type="checkbox">` — no `<select>`, no `<input type="radio">` either —
-  per explicit user pushback after the first version used dropdowns.
-  Vocation (3 boxes) and Ring (3 boxes, since Ring of Healing/Life Ring
-  share one equipment slot — a character can't wear both at once) are
-  each a `data-group="…"`/`data-value="…"` set turned mutually-exclusive
-  by `makeExclusiveGroup()` in the page's own script: checking one
-  unchecks its siblings, and unchecking the sole checked box in a group
-  just re-checks it, so "exactly one selected" holds without an actual
-  radio input anywhere. Vocation doesn't list all 6 Tibia vocations
-  separately — Paladin/Monk share one rate at both base and promoted,
-  same for Sorcerer/Druid, so each pair is one checkbox
-  (`VOCATION_GROUPS` in the script); Rookie isn't offered at all (the
-  user asked for it removed — nobody using this calculator is actually
-  vocationless). No rates are shown in any label (vocation, ring, or
-  soft boots) — the user explicitly wants bare option names, not
-  numbers, after the first version displayed them inline. Vocation + a
-  "Promoted" checkbox (no disabling logic needed now that Rookie is
-  gone — every remaining group has a valid promoted rate) select the
-  base mana/hour rate from `VOCATION_GROUPS`; Soft Boots is a separate,
-  independent checkbox (its own equipment slot, so it can stack with
-  whichever ring, if any, is selected); "Resting area" and "Daily
-  streak 6+" are two *separate* checkboxes (not one combined one) and
-  only double the combined base+items rate when **both** are checked —
-  matches the source page's wording that the bonus needs both
-  conditions and "also affects all regenerative items"; "Fed" (no
-  subtitle — just the word) gates everything to zero when unchecked,
-  since the source material says regen only happens at all while
-  recently fed. All the figures (`VOCATION_GROUPS`, `ITEM_RATES`,
-  `SOFT_BOOTS_RATE`) are transcribed in the file's own comments from
-  the Tibia Fandom Regeneration page's text,
-  which the user pasted directly into chat after two automated fetch
-  attempts (`tibia.fandom.com`, then `tibia.com`) both failed — this
-  session's network allowlist doesn't include either domain. One figure
-  needed a judgment call: the source lists Ring of Healing at "26mp/6sec"
-  but its own worked example ("1800 mp in 7:30 min") only works out to
-  24mp/6sec (14400/hour) — the code comment flags this and goes with the
-  worked example, since its two numbers corroborate each other and the
-  bare rate doesn't. If the user ever reports the in-game number disagrees
-  with this calculator, that discrepancy is the first thing to re-check
-  before assuming a game-patch change.
+  (checkbox rows, the result box, the breakdown table). Every input is
+  a plain `<input type="checkbox">` — no `<select>`, no `<input
+  type="radio">` either — per explicit user pushback after the first
+  version used dropdowns.
+
+  Three sections: **Vocation** (+ a bare "Promoted" checkbox, no
+  subtitle), **Buffs** (Fed / Resting area / Daily streak 6+), and
+  **Items** (Ring of Healing / Life Ring / Soft Boots — Soft Boots
+  used to be a Buff but the user asked for it moved in with the
+  ring). Vocation doesn't list all 6 Tibia vocations separately —
+  Paladin/Monk share one rate at both base and promoted, same for
+  Sorcerer/Druid, so each pair is one checkbox (`VOCATION_GROUPS` in
+  the script); Rookie isn't offered at all. No rates are shown in any
+  label anywhere — bare option names only, per explicit user ask.
+
+  Vocation is a `makeExclusiveGroup('vocation', compute, false)` —
+  the `false` means it never allows zero selected (unchecking the
+  sole checked box just re-checks it), since some vocation always
+  applies. Ring is `makeExclusiveGroup('ring', compute, true)` — the
+  `true` means it *can* end up with nothing checked (no "None" option
+  needed; tapping the checked ring again clears it), since not having
+  a ring equipped is the normal case. Ring of Healing/Life Ring still
+  can't both be checked at once (same equipment slot) — that part of
+  the exclusivity is unchanged, only the "always exactly one" part
+  became optional.
+
+  "Resting area" and "Daily streak 6+" are two *separate* checkboxes
+  (not one combined one — the user asked for this split) and only
+  double the combined base+items rate when **both** are checked,
+  matching the source page's wording that the bonus needs both
+  conditions and "also affects all regenerative items." "Fed" gates
+  everything to zero when unchecked, since the source material says
+  regen only happens at all while recently fed.
+
+  The result section is the big total number, then a **Breakdown**
+  table underneath (`compute()`'s `rows` array) listing each active
+  source (vocation, Soft Boots if checked, ring if one's selected)
+  and how much mana *it specifically* contributed over the chosen
+  time — each row is individually doubled when the resting bonus
+  applies (via the shared `manaOverTime()` helper), so the rows always
+  sum to the total exactly; a Total row closes it out. There's no
+  other disclaimer/footnote on the page — the user asked the "rates
+  can change, source is Tibia Fandom" note removed entirely.
+
+  All the figures (`VOCATION_GROUPS`, `ITEM_RATES`, `SOFT_BOOTS_RATE`)
+  are transcribed in the file's own comments from the Tibia Fandom
+  Regeneration page's text, which the user pasted directly into chat
+  after two automated fetch attempts (`tibia.fandom.com`, then
+  `tibia.com`) both failed — this session's network allowlist doesn't
+  include either domain. One figure needed a judgment call: the
+  source lists Ring of Healing at "26mp/6sec" but its own worked
+  example ("1800 mp in 7:30 min") only works out to 24mp/6sec
+  (14400/hour) — the code comment flags this and goes with the worked
+  example, since its two numbers corroborate each other and the bare
+  rate doesn't. If the user ever reports the in-game number disagrees
+  with this calculator, that discrepancy is the first thing to
+  re-check before assuming a game-patch change.
 
 ## File-by-file map
 

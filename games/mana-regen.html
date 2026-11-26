@@ -92,18 +92,30 @@
     line-height: 1.1;
   }
   .mr-result-sub { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
-  .mr-breakdown {
-    margin-top: 10px;
-    font-size: 0.82rem;
-    color: var(--text-faint);
-    line-height: 1.6;
-    text-align: center;
+  .mr-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.88rem;
   }
-  .mr-note {
-    margin-top: 22px;
-    font-size: 0.78rem;
-    color: var(--text-faint);
-    line-height: 1.6;
+  .mr-table th, .mr-table td {
+    padding: 9px 4px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+  .mr-table th:last-child, .mr-table td:last-child { text-align: right; }
+  .mr-table thead th {
+    color: var(--text-muted);
+    font-weight: 600;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .mr-table tfoot th {
+    color: var(--mint-strong);
+    border-bottom: none;
+    padding-top: 12px;
   }
 </style>
 </head>
@@ -128,7 +140,7 @@
     <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="sorcerer_druid" checked><span>Sorcerer / Druid</span></label>
     <label class="mr-check">
       <input type="checkbox" id="promoted">
-      <span>Promoted <small>No difference for Knight.</small></span>
+      <span>Promoted</span>
     </label>
   </div>
 
@@ -146,14 +158,16 @@
       <input type="checkbox" id="dailyStreak">
       <span>Daily streak 6+</span>
     </label>
+  </div>
+
+  <div class="mr-section">
+    <p class="mr-label">Items <small style="text-transform:none; letter-spacing:normal;">(ring slot: only one at a time, tap again to remove)</small></p>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="healing"><span>Ring of Healing</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="life"><span>Life Ring</span></label>
     <label class="mr-check">
       <input type="checkbox" id="softBoots">
       <span>Soft Boots</span>
     </label>
-    <p class="mr-label" style="margin-top: 16px;">Ring <small style="text-transform:none; letter-spacing:normal;">(same slot, only one at a time)</small></p>
-    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="none" checked><span>None</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="healing"><span>Ring of Healing</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="life"><span>Life Ring</span></label>
   </div>
 
   <div class="mr-section">
@@ -173,15 +187,12 @@
   <div class="mr-result">
     <div class="mr-result-num" id="resultNum">0</div>
     <div class="mr-result-sub">mana regenerated</div>
-    <div class="mr-breakdown" id="breakdown"></div>
   </div>
 
-  <p class="mr-note">
-    Rates from the Tibia Fandom Regeneration page. Covers passive
-    regeneration only — mana potions, runes, and other consumables
-    aren't counted. CipSoft can change these numbers in a future
-    update; double-check in-game if it matters.
-  </p>
+  <div class="mr-section" id="breakdownSection">
+    <p class="mr-label">Breakdown</p>
+    <div id="breakdown"></div>
+  </div>
 </div>
 
 <script>
@@ -207,7 +218,7 @@ var VOCATION_GROUPS = {
 // worked example ("1800 mp in 7:30 min") only matches 24mp/6sec
 // (= 14400/hour). Going with the worked example since the two
 // figures it's built from agree with each other.
-var ITEM_RATES = { none: 0, healing: 14400, life: 4800 };
+var ITEM_RATES = { healing: 14400, life: 4800 };
 var SOFT_BOOTS_RATE = 7200;
 
 var $ = function (id) { return document.getElementById(id); };
@@ -217,16 +228,18 @@ var minutesEl = $('minutes'), presetsEl = $('timePresets');
 var resultNumEl = $('resultNum'), breakdownEl = $('breakdown');
 
 // Turns a set of <input type="checkbox" data-group="X" data-value="Y">
-// into a mutually-exclusive group (exactly one stays checked), without
-// using <input type="radio"> -- the user specifically wants checkboxes,
-// not a dropdown and not radio buttons.
-function makeExclusiveGroup(groupName, onChange) {
+// into a single-choice group, without using <input type="radio"> -- the
+// user specifically wants checkboxes, not a dropdown and not radio
+// buttons. allowNone lets the group end up with nothing checked
+// (tapping the checked box again clears it); otherwise exactly one
+// always stays checked (unchecking the sole checked box re-checks it).
+function makeExclusiveGroup(groupName, onChange, allowNone) {
   var boxes = [].slice.call(document.querySelectorAll('[data-group="' + groupName + '"]'));
   boxes.forEach(function (box) {
     box.addEventListener('change', function () {
       if (box.checked) {
         boxes.forEach(function (b) { if (b !== box) b.checked = false; });
-      } else {
+      } else if (!allowNone) {
         box.checked = true; // exactly one must stay selected
       }
       onChange();
@@ -235,39 +248,55 @@ function makeExclusiveGroup(groupName, onChange) {
   return {
     value: function () {
       var checked = boxes.filter(function (b) { return b.checked; })[0];
-      return checked ? checked.dataset.value : boxes[0].dataset.value;
+      if (checked) return checked.dataset.value;
+      return allowNone ? null : boxes[0].dataset.value;
+    },
+    label: function () {
+      var checked = boxes.filter(function (b) { return b.checked; })[0];
+      return checked ? checked.closest('label').querySelector('span').textContent : null;
     },
   };
 }
 
-var vocationGroup = makeExclusiveGroup('vocation', compute);
-var ringGroup = makeExclusiveGroup('ring', compute);
+var vocationGroup = makeExclusiveGroup('vocation', compute, false);
+var ringGroup = makeExclusiveGroup('ring', compute, true);
+
+function manaOverTime(ratePerHour, minutes, doubled) {
+  return (doubled ? ratePerHour * 2 : ratePerHour) * (minutes / 60);
+}
 
 function compute() {
   var minutes = Math.max(0, parseFloat(minutesEl.value) || 0);
   var voc = VOCATION_GROUPS[vocationGroup.value()];
   var baseRate = promotedEl.checked ? voc.promoted : voc.base;
-  var itemRate = (softBootsEl.checked ? SOFT_BOOTS_RATE : 0) + ITEM_RATES[ringGroup.value()];
-  var subtotal = baseRate + itemRate;
+  var ringValue = ringGroup.value();
+  var ringRate = ringValue ? ITEM_RATES[ringValue] : 0;
+  var subtotal = baseRate + (softBootsEl.checked ? SOFT_BOOTS_RATE : 0) + ringRate;
   // The source page's doubling needs BOTH being in a resting area AND
   // the daily-reward streak -- either alone isn't enough.
   var resting = restingAreaEl.checked && dailyStreakEl.checked;
-  var hourlyRate = resting ? subtotal * 2 : subtotal;
   var fed = wellFedEl.checked;
-  var total = fed ? hourlyRate * (minutes / 60) : 0;
+  var total = fed ? manaOverTime(subtotal, minutes, resting) : 0;
 
   resultNumEl.textContent = Math.round(total).toLocaleString();
 
   if (!fed) {
-    breakdownEl.textContent = 'Not fed — no passive regeneration happens at all.';
+    breakdownEl.innerHTML = '<p class="mr-result-sub">Not fed — no passive regeneration happens at all.</p>';
     return;
   }
-  var parts = baseRate + ' base';
-  if (itemRate > 0) parts += ' + ' + itemRate + ' items';
-  var line = parts + ' = ' + subtotal + '/hour';
-  if (resting) line += ' × 2 (resting) = ' + hourlyRate + '/hour';
-  line += ' → ' + minutes + ' min';
-  breakdownEl.textContent = line;
+
+  // Each row is doubled individually when resting applies, so the rows
+  // always add up to the total above.
+  var rows = [[vocationGroup.label() + (promotedEl.checked ? ' (promoted)' : ''), baseRate]];
+  if (softBootsEl.checked) rows.push(['Soft Boots', SOFT_BOOTS_RATE]);
+  if (ringValue) rows.push([ringGroup.label(), ringRate]);
+
+  var html = '<table class="mr-table"><thead><tr><th>Source</th><th>Mana</th></tr></thead><tbody>';
+  rows.forEach(function (r) {
+    html += '<tr><td>' + r[0] + '</td><td>' + Math.round(manaOverTime(r[1], minutes, resting)).toLocaleString() + '</td></tr>';
+  });
+  html += '</tbody><tfoot><tr><th>Total</th><th>' + Math.round(total).toLocaleString() + '</th></tr></tfoot></table>';
+  breakdownEl.innerHTML = html;
 }
 
 [promotedEl, wellFedEl, restingAreaEl, dailyStreakEl, softBootsEl].forEach(function (el) {

@@ -405,3 +405,15 @@ If the thing you remembered asking for and not getting is one of the two
     removal meant every vocation group has a valid promoted rate and
     no disabling logic is needed anymore) before re-verifying the
     same hand-computed scenarios against the new layout.
+84. ✅ *(immediately after)* Five more changes: remove the closing
+    disclaimer ("rates can change, source is Tibia Fandom"); remove
+    "None" from the Ring options and let the checkbox be unchecked
+    (it no longer forces exactly-one-selected, just at-most-one);
+    remove "No difference for Knight" under Promoted; rename "Ring"
+    to "Items" and move Soft Boots into it; and show a breakdown
+    table at the end listing how much mana each active source
+    (vocation, items) contributes, plus a total row. Implemented all
+    five, including a new `allowNone` parameter on the checkbox-group
+    helper for the Ring change, and re-verified every combination's
+    arithmetic (including the per-row breakdown summing to the total
+    shown above it) with Playwright.
