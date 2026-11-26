@@ -147,13 +147,21 @@ The third page is **not** third-party — built from scratch in this repo:
   `style.css?v=N` (`../style.css` from inside `games/`) for visual
   consistency with the rest of the site, plus its own small inline
   `<style>` block for the controls `style.css` has no rules for
-  (`<select>`, checkbox rows, the result box). Vocation + a "Promoted"
-  checkbox (disabled and force-unchecked for Rookie, since you can't
-  promote before picking a vocation) select the base mana/hour rate from
-  `VOCATION_RATES`; Soft Boots is an independent checkbox (its own
-  equipment slot) while Ring of Healing/Life Ring share one `<select>`
-  (same equipment slot — a character can't wear both at once, which is
-  why these aren't two separate checkboxes); "Resting area + daily streak
+  (checkbox rows, the result box). Every input is a plain `<input
+  type="checkbox">` — no `<select>`, no `<input type="radio">` either —
+  per explicit user pushback after the first version used dropdowns.
+  Vocation (6 boxes) and Ring (3 boxes, since Ring of Healing/Life Ring
+  share one equipment slot — a character can't wear both at once) are
+  each a `data-group="…"`/`data-value="…"` set turned mutually-exclusive
+  by `makeExclusiveGroup()` in the page's own script: checking one
+  unchecks its siblings, and unchecking the sole checked box in a group
+  just re-checks it, so "exactly one selected" holds without an actual
+  radio input anywhere. Vocation + a "Promoted" checkbox (disabled and
+  force-unchecked for Rookie, since you can't promote before picking a
+  vocation) select the base mana/hour rate from `VOCATION_RATES`; Soft
+  Boots is a separate, independent checkbox (its own equipment slot, so
+  it can stack with whichever ring, if any, is selected); "Resting area +
+  daily streak
   6+" doubles the *combined* base+items rate (matches the source page's
   wording that the bonus "also affects all regenerative items"); "Well
   fed" gates everything to zero when unchecked, since the source material

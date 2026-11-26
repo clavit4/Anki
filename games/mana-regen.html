@@ -15,16 +15,6 @@
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
-  select.mr-select {
-    width: 100%;
-    font: inherit;
-    font-size: 1rem;
-    padding: 12px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--text);
-  }
   .mr-check {
     display: flex;
     align-items: center;
@@ -127,14 +117,16 @@
 
   <div class="mr-section">
     <p class="mr-label">Vocation</p>
-    <select class="mr-select" id="vocation">
-      <option value="rookie">Rookie (no vocation yet)</option>
-      <option value="knight">Knight</option>
-      <option value="paladin">Paladin</option>
-      <option value="sorcerer">Sorcerer</option>
-      <option value="druid" selected>Druid</option>
-      <option value="monk">Monk</option>
-    </select>
+    <!-- Checkboxes, not a native radio group, per the user's request --
+         JS below (makeExclusiveGroup) enforces "exactly one checked"
+         so it behaves like a radio group while staying <input
+         type="checkbox"> elements throughout. -->
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="rookie"><span>Rookie (no vocation yet) — 1200/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="knight"><span>Knight — 1200/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="paladin"><span>Paladin — 1800/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="sorcerer"><span>Sorcerer — 2400/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="druid" checked><span>Druid — 2400/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="monk"><span>Monk — 1800/hour</span></label>
     <label class="mr-check">
       <input type="checkbox" id="promoted">
       <span>Promoted <small>Knight has no mana difference when promoted; Rookie can't be promoted.</small></span>
@@ -155,12 +147,10 @@
       <input type="checkbox" id="softBoots">
       <span>Soft Boots <small>+7200 mana/hour, boots slot.</small></span>
     </label>
-    <p class="mr-label" style="margin-top: 16px;">Ring</p>
-    <select class="mr-select" id="ring">
-      <option value="none">None</option>
-      <option value="healing">Ring of Healing (+14400 mana/hour)</option>
-      <option value="life">Life Ring (+4800 mana/hour)</option>
-    </select>
+    <p class="mr-label" style="margin-top: 16px;">Ring <small style="text-transform:none; letter-spacing:normal;">(same slot, only one at a time)</small></p>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="none" checked><span>None</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="healing"><span>Ring of Healing — +14400/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="life"><span>Life Ring — +4800/hour</span></label>
   </div>
 
   <div class="mr-section">
@@ -219,22 +209,49 @@ var ITEM_RATES = { none: 0, healing: 14400, life: 4800 };
 var SOFT_BOOTS_RATE = 7200;
 
 var $ = function (id) { return document.getElementById(id); };
-var vocationEl = $('vocation'), promotedEl = $('promoted'), wellFedEl = $('wellFed');
-var restingEl = $('resting'), softBootsEl = $('softBoots'), ringEl = $('ring');
+var promotedEl = $('promoted'), wellFedEl = $('wellFed');
+var restingEl = $('resting'), softBootsEl = $('softBoots');
 var minutesEl = $('minutes'), presetsEl = $('timePresets');
 var resultNumEl = $('resultNum'), breakdownEl = $('breakdown');
 
+// Turns a set of <input type="checkbox" data-group="X" data-value="Y">
+// into a mutually-exclusive group (exactly one stays checked), without
+// using <input type="radio"> -- the user specifically wants checkboxes,
+// not a dropdown and not radio buttons.
+function makeExclusiveGroup(groupName, onChange) {
+  var boxes = [].slice.call(document.querySelectorAll('[data-group="' + groupName + '"]'));
+  boxes.forEach(function (box) {
+    box.addEventListener('change', function () {
+      if (box.checked) {
+        boxes.forEach(function (b) { if (b !== box) b.checked = false; });
+      } else {
+        box.checked = true; // exactly one must stay selected
+      }
+      onChange();
+    });
+  });
+  return {
+    value: function () {
+      var checked = boxes.filter(function (b) { return b.checked; })[0];
+      return checked ? checked.dataset.value : boxes[0].dataset.value;
+    },
+  };
+}
+
+var vocationGroup = makeExclusiveGroup('vocation', function () { updatePromotedAvailability(); compute(); });
+var ringGroup = makeExclusiveGroup('ring', compute);
+
 function updatePromotedAvailability() {
-  var isRookie = vocationEl.value === 'rookie';
+  var isRookie = vocationGroup.value() === 'rookie';
   promotedEl.disabled = isRookie;
   if (isRookie) promotedEl.checked = false;
 }
 
 function compute() {
   var minutes = Math.max(0, parseFloat(minutesEl.value) || 0);
-  var voc = VOCATION_RATES[vocationEl.value];
+  var voc = VOCATION_RATES[vocationGroup.value()];
   var baseRate = promotedEl.checked ? voc.promoted : voc.base;
-  var itemRate = (softBootsEl.checked ? SOFT_BOOTS_RATE : 0) + ITEM_RATES[ringEl.value];
+  var itemRate = (softBootsEl.checked ? SOFT_BOOTS_RATE : 0) + ITEM_RATES[ringGroup.value()];
   var subtotal = baseRate + itemRate;
   var resting = restingEl.checked;
   var hourlyRate = resting ? subtotal * 2 : subtotal;
@@ -255,8 +272,7 @@ function compute() {
   breakdownEl.textContent = line;
 }
 
-vocationEl.addEventListener('change', function () { updatePromotedAvailability(); compute(); });
-[promotedEl, wellFedEl, restingEl, softBootsEl, ringEl].forEach(function (el) {
+[promotedEl, wellFedEl, restingEl, softBootsEl].forEach(function (el) {
   el.addEventListener('change', compute);
 });
 minutesEl.addEventListener('input', function () {
