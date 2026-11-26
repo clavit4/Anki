@@ -353,3 +353,34 @@ If the thing you remembered asking for and not getting is one of the two
     Confirmed safe (only external call is the same Google-Fonts
     pattern already established for Yuji Syuku) and tested end-to-end
     with Playwright — added a timer, started it, confirmed it rang.
+
+## Nov 26 — site restructure + a 4th page: Mana Regen
+
+81. ✅ With a 4th functionality coming (Tibia mana regen calculator),
+    asked for a restructure: a home screen with ONLY 4 buttons (Anki,
+    ELISA, Tibia Timers, Mana Regen), the game buttons removed from
+    inside the Anki app itself, a "Home" link added there instead
+    (explicitly: not easy to misclick on a phone), and a mana-regen
+    calculator with checkboxes for every applicable buff (items,
+    daily rewards/resting area, promotion, vocation), excluding
+    potions/consumables — asked specifically about regen over time,
+    not instant restores. Implemented as:
+    - `index.html` is now a plain 4-button hub (nothing else on it);
+      the old `index.html` (the whole Anki SPA) moved to `anki.html`
+      unchanged otherwise.
+    - `anki.html`'s deck-select screen lost the ELISA/Tibia buttons
+      and gained a small `.back-link`-styled "← Home" link (same
+      small, corner, easy-to-ignore-while-scrolling treatment as
+      every other back-link in the app, not a big button) — see
+      CLAUDE.md for why that satisfies "hard to misclick."
+    - `games/mana-regen.html` is new, built from scratch (not
+      third-party) using the Tibia Fandom Regeneration page's table,
+      which the user pasted directly after two automated fetch
+      attempts (tibia.fandom.com and tibia.com) both failed on this
+      session's network allowlist. Vocation + promoted dropdown/
+      checkbox, resting-area/streak checkbox, Soft Boots checkbox,
+      a mutually-exclusive Ring of Healing/Life Ring dropdown (same
+      equipment slot, can't wear both), a well-fed checkbox (regen
+      is 0 without it), and a time field with quick presets. Verified
+      every combination's arithmetic by hand against the tool's own
+      output via Playwright before shipping.
