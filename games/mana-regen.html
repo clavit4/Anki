@@ -120,16 +120,15 @@
     <!-- Checkboxes, not a native radio group, per the user's request --
          JS below (makeExclusiveGroup) enforces "exactly one checked"
          so it behaves like a radio group while staying <input
-         type="checkbox"> elements throughout. -->
-    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="rookie"><span>Rookie (no vocation yet) — 1200/hour</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="knight"><span>Knight — 1200/hour</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="paladin"><span>Paladin — 1800/hour</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="sorcerer"><span>Sorcerer — 2400/hour</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="druid" checked><span>Druid — 2400/hour</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="monk"><span>Monk — 1800/hour</span></label>
+         type="checkbox"> elements throughout. Vocations with the same
+         mana rate are grouped into one box (see VOCATION_GROUPS in
+         the script) instead of listing each separately. -->
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="knight"><span>Knight</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="paladin_monk"><span>Paladin / Monk</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="vocation" data-value="sorcerer_druid" checked><span>Sorcerer / Druid</span></label>
     <label class="mr-check">
       <input type="checkbox" id="promoted">
-      <span>Promoted <small>Knight has no mana difference when promoted; Rookie can't be promoted.</small></span>
+      <span>Promoted <small>No difference for Knight.</small></span>
     </label>
   </div>
 
@@ -137,20 +136,24 @@
     <p class="mr-label">Buffs</p>
     <label class="mr-check">
       <input type="checkbox" id="wellFed" checked>
-      <span>Well fed <small>Regeneration only happens while you've eaten recently — this assumes you stay fed the whole time.</small></span>
+      <span>Fed</span>
     </label>
     <label class="mr-check">
-      <input type="checkbox" id="resting">
-      <span>Resting area + daily streak 6+ <small>Doubles regeneration (and item efficiency) while inside a resting area (depot/temple/house/guildhall).</small></span>
+      <input type="checkbox" id="restingArea">
+      <span>Resting area</span>
+    </label>
+    <label class="mr-check">
+      <input type="checkbox" id="dailyStreak">
+      <span>Daily streak 6+</span>
     </label>
     <label class="mr-check">
       <input type="checkbox" id="softBoots">
-      <span>Soft Boots <small>+7200 mana/hour, boots slot.</small></span>
+      <span>Soft Boots</span>
     </label>
     <p class="mr-label" style="margin-top: 16px;">Ring <small style="text-transform:none; letter-spacing:normal;">(same slot, only one at a time)</small></p>
     <label class="mr-check"><input type="checkbox" data-group="ring" data-value="none" checked><span>None</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="healing"><span>Ring of Healing — +14400/hour</span></label>
-    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="life"><span>Life Ring — +4800/hour</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="healing"><span>Ring of Healing</span></label>
+    <label class="mr-check"><input type="checkbox" data-group="ring" data-value="life"><span>Life Ring</span></label>
   </div>
 
   <div class="mr-section">
@@ -185,21 +188,20 @@
 'use strict';
 
 // Mana per hour, from the Tibia Fandom "Regeneration" page's table.
-// Knight's number doesn't change on promotion (Elite Knight); Rookie
-// (no vocation chosen yet) can't be promoted at all.
-var VOCATION_RATES = {
-  rookie:   { base: 1200, promoted: 1200 },
-  knight:   { base: 1200, promoted: 1200 },
-  paladin:  { base: 1800, promoted: 2400 },
-  sorcerer: { base: 2400, promoted: 3600 },
-  druid:    { base: 2400, promoted: 3600 },
-  monk:     { base: 1800, promoted: 2400 },
+// Vocations that share the same rate are one entry here (and one
+// checkbox in the markup) instead of listed separately -- Paladin and
+// Monk match at both base and promoted, same for Sorcerer and Druid.
+// Knight's number doesn't change on promotion (Elite Knight).
+var VOCATION_GROUPS = {
+  knight:         { base: 1200, promoted: 1200 },
+  paladin_monk:   { base: 1800, promoted: 2400 },
+  sorcerer_druid: { base: 2400, promoted: 3600 },
 };
 
 // Regen-boosting equipment (not potions/runes). Soft Boots sit in the
 // boots slot and stack with any ring; Ring of Healing and Life Ring
 // share the ring slot, so only one of those two can apply at once --
-// hence a <select>, not two independent checkboxes.
+// hence a mutually-exclusive checkbox group, not two independent ones.
 //
 // Ring of Healing: the source page lists "26mp/6sec" but its own
 // worked example ("1800 mp in 7:30 min") only matches 24mp/6sec
@@ -210,7 +212,7 @@ var SOFT_BOOTS_RATE = 7200;
 
 var $ = function (id) { return document.getElementById(id); };
 var promotedEl = $('promoted'), wellFedEl = $('wellFed');
-var restingEl = $('resting'), softBootsEl = $('softBoots');
+var restingAreaEl = $('restingArea'), dailyStreakEl = $('dailyStreak'), softBootsEl = $('softBoots');
 var minutesEl = $('minutes'), presetsEl = $('timePresets');
 var resultNumEl = $('resultNum'), breakdownEl = $('breakdown');
 
@@ -238,22 +240,18 @@ function makeExclusiveGroup(groupName, onChange) {
   };
 }
 
-var vocationGroup = makeExclusiveGroup('vocation', function () { updatePromotedAvailability(); compute(); });
+var vocationGroup = makeExclusiveGroup('vocation', compute);
 var ringGroup = makeExclusiveGroup('ring', compute);
-
-function updatePromotedAvailability() {
-  var isRookie = vocationGroup.value() === 'rookie';
-  promotedEl.disabled = isRookie;
-  if (isRookie) promotedEl.checked = false;
-}
 
 function compute() {
   var minutes = Math.max(0, parseFloat(minutesEl.value) || 0);
-  var voc = VOCATION_RATES[vocationGroup.value()];
+  var voc = VOCATION_GROUPS[vocationGroup.value()];
   var baseRate = promotedEl.checked ? voc.promoted : voc.base;
   var itemRate = (softBootsEl.checked ? SOFT_BOOTS_RATE : 0) + ITEM_RATES[ringGroup.value()];
   var subtotal = baseRate + itemRate;
-  var resting = restingEl.checked;
+  // The source page's doubling needs BOTH being in a resting area AND
+  // the daily-reward streak -- either alone isn't enough.
+  var resting = restingAreaEl.checked && dailyStreakEl.checked;
   var hourlyRate = resting ? subtotal * 2 : subtotal;
   var fed = wellFedEl.checked;
   var total = fed ? hourlyRate * (minutes / 60) : 0;
@@ -272,7 +270,7 @@ function compute() {
   breakdownEl.textContent = line;
 }
 
-[promotedEl, wellFedEl, restingEl, softBootsEl].forEach(function (el) {
+[promotedEl, wellFedEl, restingAreaEl, dailyStreakEl, softBootsEl].forEach(function (el) {
   el.addEventListener('change', compute);
 });
 minutesEl.addEventListener('input', function () {
@@ -290,7 +288,6 @@ minutesEl.addEventListener('input', function () {
 });
 $('backBtn').addEventListener('click', function () { window.location.href = '../index.html'; });
 
-updatePromotedAvailability();
 compute();
 </script>
 </body>

@@ -150,24 +150,34 @@ The third page is **not** third-party — built from scratch in this repo:
   (checkbox rows, the result box). Every input is a plain `<input
   type="checkbox">` — no `<select>`, no `<input type="radio">` either —
   per explicit user pushback after the first version used dropdowns.
-  Vocation (6 boxes) and Ring (3 boxes, since Ring of Healing/Life Ring
+  Vocation (3 boxes) and Ring (3 boxes, since Ring of Healing/Life Ring
   share one equipment slot — a character can't wear both at once) are
   each a `data-group="…"`/`data-value="…"` set turned mutually-exclusive
   by `makeExclusiveGroup()` in the page's own script: checking one
   unchecks its siblings, and unchecking the sole checked box in a group
   just re-checks it, so "exactly one selected" holds without an actual
-  radio input anywhere. Vocation + a "Promoted" checkbox (disabled and
-  force-unchecked for Rookie, since you can't promote before picking a
-  vocation) select the base mana/hour rate from `VOCATION_RATES`; Soft
-  Boots is a separate, independent checkbox (its own equipment slot, so
-  it can stack with whichever ring, if any, is selected); "Resting area +
-  daily streak
-  6+" doubles the *combined* base+items rate (matches the source page's
-  wording that the bonus "also affects all regenerative items"); "Well
-  fed" gates everything to zero when unchecked, since the source material
-  says regen only happens at all while recently fed. All the figures
-  (`VOCATION_RATES`, `ITEM_RATES`, `SOFT_BOOTS_RATE`) are transcribed in
-  the file's own comments from the Tibia Fandom Regeneration page's text,
+  radio input anywhere. Vocation doesn't list all 6 Tibia vocations
+  separately — Paladin/Monk share one rate at both base and promoted,
+  same for Sorcerer/Druid, so each pair is one checkbox
+  (`VOCATION_GROUPS` in the script); Rookie isn't offered at all (the
+  user asked for it removed — nobody using this calculator is actually
+  vocationless). No rates are shown in any label (vocation, ring, or
+  soft boots) — the user explicitly wants bare option names, not
+  numbers, after the first version displayed them inline. Vocation + a
+  "Promoted" checkbox (no disabling logic needed now that Rookie is
+  gone — every remaining group has a valid promoted rate) select the
+  base mana/hour rate from `VOCATION_GROUPS`; Soft Boots is a separate,
+  independent checkbox (its own equipment slot, so it can stack with
+  whichever ring, if any, is selected); "Resting area" and "Daily
+  streak 6+" are two *separate* checkboxes (not one combined one) and
+  only double the combined base+items rate when **both** are checked —
+  matches the source page's wording that the bonus needs both
+  conditions and "also affects all regenerative items"; "Fed" (no
+  subtitle — just the word) gates everything to zero when unchecked,
+  since the source material says regen only happens at all while
+  recently fed. All the figures (`VOCATION_GROUPS`, `ITEM_RATES`,
+  `SOFT_BOOTS_RATE`) are transcribed in the file's own comments from
+  the Tibia Fandom Regeneration page's text,
   which the user pasted directly into chat after two automated fetch
   attempts (`tibia.fandom.com`, then `tibia.com`) both failed — this
   session's network allowlist doesn't include either domain. One figure
