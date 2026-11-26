@@ -392,3 +392,16 @@ If the thing you remembered asking for and not getting is one of the two
     unchecks its siblings; unchecking the only checked box re-checks
     it, so exactly one stays selected). Re-verified the same set of
     hand-computed scenarios against the new checkbox UI.
+83. ✅ *(immediately after)* Five more tweaks in one message: drop the
+    mana/hour numbers from every label (vocation, ring, soft boots),
+    drop the Rookie option entirely, merge vocations that share a
+    mana rate into one checkbox each (Paladin/Monk, Sorcerer/Druid),
+    "Fed" instead of "Well fed" with its explanation removed, split
+    "Resting area + daily streak 6+" into two separate checkboxes
+    (doubling now requires both checked), Ring of Healing/Life Ring
+    lose their rate suffixes, Soft Boots loses its subtitle. All
+    done; caught and fixed one bug along the way (a leftover call to
+    the now-deleted `updatePromotedAvailability()`, since Rookie's
+    removal meant every vocation group has a valid promoted rate and
+    no disabling logic is needed anymore) before re-verifying the
+    same hand-computed scenarios against the new layout.
