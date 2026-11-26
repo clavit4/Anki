@@ -384,3 +384,11 @@ If the thing you remembered asking for and not getting is one of the two
       is 0 without it), and a time field with quick presets. Verified
       every combination's arithmetic by hand against the tool's own
       output via Playwright before shipping.
+82. ✅ *(immediately after)* Said she only wants checkboxes, doesn't
+    like dropdowns. Replaced both `<select>` elements (Vocation,
+    Ring) with checkbox groups — not `<input type="radio">` either,
+    literal `<input type="checkbox">` throughout — made mutually
+    exclusive via a small `makeExclusiveGroup()` helper (checking one
+    unchecks its siblings; unchecking the only checked box re-checks
+    it, so exactly one stays selected). Re-verified the same set of
+    hand-computed scenarios against the new checkbox UI.
