@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e0d">
+<title>Mana Regen</title>
+<link rel="stylesheet" href="../style.css?v=35">
+<style>
+  .mr-section { margin-bottom: 24px; }
+  .mr-label {
+    margin: 0 0 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  select.mr-select {
+    width: 100%;
+    font: inherit;
+    font-size: 1rem;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+  }
+  .mr-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-top: 8px;
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+  }
+  .mr-check input {
+    width: 19px;
+    height: 19px;
+    accent-color: var(--mint);
+    flex-shrink: 0;
+  }
+  .mr-check small {
+    display: block;
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    margin-top: 2px;
+  }
+  .mr-time-presets {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .mr-time-btn {
+    padding: 10px 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+  }
+  .mr-time-btn.is-active {
+    border-color: var(--mint);
+    color: var(--mint);
+    background: var(--mint-glow);
+  }
+  .mr-time-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mr-time-row input {
+    width: 90px;
+    font: inherit;
+    font-size: 1rem;
+    padding: 10px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--text);
+    text-align: center;
+  }
+  .mr-time-row span { color: var(--text-muted); }
+  .mr-result {
+    background: var(--surface);
+    border: 1px solid var(--mint-dim);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 40px -8px var(--mint-glow);
+  }
+  .mr-result-num {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    color: var(--mint-strong);
+    line-height: 1.1;
+  }
+  .mr-result-sub { color: var(--text-muted); font-size: 0.85rem; margin-top: 4px; }
+  .mr-breakdown {
+    margin-top: 10px;
+    font-size: 0.82rem;
+    color: var(--text-faint);
+    line-height: 1.6;
+    text-align: center;
+  }
+  .mr-note {
+    margin-top: 22px;
+    font-size: 0.78rem;
+    color: var(--text-faint);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <button class="back-link" id="backBtn" type="button">&larr; Home</button>
+  <header class="app-header">
+    <h1 class="wordmark">Mana Regen</h1>
+    <p class="tagline">Passive mana regeneration over time — no potions/runes</p>
+  </header>
+
+  <div class="mr-section">
+    <p class="mr-label">Vocation</p>
+    <select class="mr-select" id="vocation">
+      <option value="rookie">Rookie (no vocation yet)</option>
+      <option value="knight">Knight</option>
+      <option value="paladin">Paladin</option>
+      <option value="sorcerer">Sorcerer</option>
+      <option value="druid" selected>Druid</option>
+      <option value="monk">Monk</option>
+    </select>
+    <label class="mr-check">
+      <input type="checkbox" id="promoted">
+      <span>Promoted <small>Knight has no mana difference when promoted; Rookie can't be promoted.</small></span>
+    </label>
+  </div>
+
+  <div class="mr-section">
+    <p class="mr-label">Buffs</p>
+    <label class="mr-check">
+      <input type="checkbox" id="wellFed" checked>
+      <span>Well fed <small>Regeneration only happens while you've eaten recently — this assumes you stay fed the whole time.</small></span>
+    </label>
+    <label class="mr-check">
+      <input type="checkbox" id="resting">
+      <span>Resting area + daily streak 6+ <small>Doubles regeneration (and item efficiency) while inside a resting area (depot/temple/house/guildhall).</small></span>
+    </label>
+    <label class="mr-check">
+      <input type="checkbox" id="softBoots">
+      <span>Soft Boots <small>+7200 mana/hour, boots slot.</small></span>
+    </label>
+    <p class="mr-label" style="margin-top: 16px;">Ring</p>
+    <select class="mr-select" id="ring">
+      <option value="none">None</option>
+      <option value="healing">Ring of Healing (+14400 mana/hour)</option>
+      <option value="life">Life Ring (+4800 mana/hour)</option>
+    </select>
+  </div>
+
+  <div class="mr-section">
+    <p class="mr-label">Time</p>
+    <div class="mr-time-presets" id="timePresets">
+      <button class="mr-time-btn" type="button" data-min="5">5m</button>
+      <button class="mr-time-btn is-active" type="button" data-min="15">15m</button>
+      <button class="mr-time-btn" type="button" data-min="30">30m</button>
+      <button class="mr-time-btn" type="button" data-min="60">1h</button>
+    </div>
+    <div class="mr-time-row">
+      <input type="number" id="minutes" value="15" min="1" max="1440" inputmode="numeric">
+      <span>minutes</span>
+    </div>
+  </div>
+
+  <div class="mr-result">
+    <div class="mr-result-num" id="resultNum">0</div>
+    <div class="mr-result-sub">mana regenerated</div>
+    <div class="mr-breakdown" id="breakdown"></div>
+  </div>
+
+  <p class="mr-note">
+    Rates from the Tibia Fandom Regeneration page. Covers passive
+    regeneration only — mana potions, runes, and other consumables
+    aren't counted. CipSoft can change these numbers in a future
+    update; double-check in-game if it matters.
+  </p>
+</div>
+
+<script>
+'use strict';
+
+// Mana per hour, from the Tibia Fandom "Regeneration" page's table.
+// Knight's number doesn't change on promotion (Elite Knight); Rookie
+// (no vocation chosen yet) can't be promoted at all.
+var VOCATION_RATES = {
+  rookie:   { base: 1200, promoted: 1200 },
+  knight:   { base: 1200, promoted: 1200 },
+  paladin:  { base: 1800, promoted: 2400 },
+  sorcerer: { base: 2400, promoted: 3600 },
+  druid:    { base: 2400, promoted: 3600 },
+  monk:     { base: 1800, promoted: 2400 },
+};
+
+// Regen-boosting equipment (not potions/runes). Soft Boots sit in the
+// boots slot and stack with any ring; Ring of Healing and Life Ring
+// share the ring slot, so only one of those two can apply at once --
+// hence a <select>, not two independent checkboxes.
+//
+// Ring of Healing: the source page lists "26mp/6sec" but its own
+// worked example ("1800 mp in 7:30 min") only matches 24mp/6sec
+// (= 14400/hour). Going with the worked example since the two
+// figures it's built from agree with each other.
+var ITEM_RATES = { none: 0, healing: 14400, life: 4800 };
+var SOFT_BOOTS_RATE = 7200;
+
+var $ = function (id) { return document.getElementById(id); };
+var vocationEl = $('vocation'), promotedEl = $('promoted'), wellFedEl = $('wellFed');
+var restingEl = $('resting'), softBootsEl = $('softBoots'), ringEl = $('ring');
+var minutesEl = $('minutes'), presetsEl = $('timePresets');
+var resultNumEl = $('resultNum'), breakdownEl = $('breakdown');
+
+function updatePromotedAvailability() {
+  var isRookie = vocationEl.value === 'rookie';
+  promotedEl.disabled = isRookie;
+  if (isRookie) promotedEl.checked = false;
+}
+
+function compute() {
+  var minutes = Math.max(0, parseFloat(minutesEl.value) || 0);
+  var voc = VOCATION_RATES[vocationEl.value];
+  var baseRate = promotedEl.checked ? voc.promoted : voc.base;
+  var itemRate = (softBootsEl.checked ? SOFT_BOOTS_RATE : 0) + ITEM_RATES[ringEl.value];
+  var subtotal = baseRate + itemRate;
+  var resting = restingEl.checked;
+  var hourlyRate = resting ? subtotal * 2 : subtotal;
+  var fed = wellFedEl.checked;
+  var total = fed ? hourlyRate * (minutes / 60) : 0;
+
+  resultNumEl.textContent = Math.round(total).toLocaleString();
+
+  if (!fed) {
+    breakdownEl.textContent = 'Not fed — no passive regeneration happens at all.';
+    return;
+  }
+  var parts = baseRate + ' base';
+  if (itemRate > 0) parts += ' + ' + itemRate + ' items';
+  var line = parts + ' = ' + subtotal + '/hour';
+  if (resting) line += ' × 2 (resting) = ' + hourlyRate + '/hour';
+  line += ' → ' + minutes + ' min';
+  breakdownEl.textContent = line;
+}
+
+vocationEl.addEventListener('change', function () { updatePromotedAvailability(); compute(); });
+[promotedEl, wellFedEl, restingEl, softBootsEl, ringEl].forEach(function (el) {
+  el.addEventListener('change', compute);
+});
+minutesEl.addEventListener('input', function () {
+  [].forEach.call(presetsEl.children, function (b) {
+    b.classList.toggle('is-active', b.dataset.min === minutesEl.value);
+  });
+  compute();
+});
+[].forEach.call(presetsEl.children, function (btn) {
+  btn.addEventListener('click', function () {
+    minutesEl.value = btn.dataset.min;
+    [].forEach.call(presetsEl.children, function (b) { b.classList.toggle('is-active', b === btn); });
+    compute();
+  });
+});
+$('backBtn').addEventListener('click', function () { window.location.href = '../index.html'; });
+
+updatePromotedAvailability();
+compute();
+</script>
+</body>
+</html>

@@ -7,8 +7,7 @@ const deckListEl = document.getElementById('deckList');
 const deckUploadBtnEl = document.getElementById('deckUploadBtn');
 const deckFileInputEl = document.getElementById('deckFileInput');
 const deckUploadErrorEl = document.getElementById('deckUploadError');
-const elisaBtnEl = document.getElementById('elisaBtn');
-const tibiaBtnEl = document.getElementById('tibiaBtn');
+const goHomeBtnEl = document.getElementById('goHomeBtn');
 
 function renderDeckList() {
   deckListEl.innerHTML = '';
@@ -113,17 +112,10 @@ deckUploadBtnEl.addEventListener('click', () => {
 
 deckFileInputEl.addEventListener('change', handleDeckFileSelected);
 
-// games/elisa.html is a separate, self-contained static page (not
-// wired into state/showScreen) -- a plain full navigation away from
-// the SPA, same as following any other link.
-elisaBtnEl.addEventListener('click', () => {
-  window.location.href = 'games/elisa.html';
-});
-
-// games/tibia.html -- same pattern: a separate static page, plain
-// navigation, not part of state/showScreen.
-tibiaBtnEl.addEventListener('click', () => {
-  window.location.href = 'games/tibia.html';
+// Back to the site hub (index.html) -- the ELISA/Tibia/Mana Regen
+// buttons used to live on this screen but moved to that hub instead.
+goHomeBtnEl.addEventListener('click', () => {
+  window.location.href = 'index.html';
 });
 
 async function handleDeckFileSelected(event) {
