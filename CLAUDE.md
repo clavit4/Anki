@@ -115,10 +115,14 @@ below it" pattern — satisfies the ask without inventing a new style.
 **deliberate exceptions** to the whole app's architecture — third-party,
 self-contained single-file HTML (inline `<style>` and `<script>`, no
 dependencies beyond at most the same Google-Fonts pattern used for
-`--font-kanji`), given as-is by the user and committed byte-for-byte
-unmodified, free to define their own `$`/`state`/etc. identifiers since
-each runs in total isolation with its own independent `<title>`/viewport/
-everything:
+`--font-kanji`), given as-is by the user, free to define their own
+`$`/`state`/etc. identifiers since each runs in total isolation with its
+own independent `<title>`/viewport/everything. "As-is" means committed
+byte-for-byte **until the user themselves asks for an edit to one** —
+that's happened once so far (see `games/tibia.html` below) and is fine:
+the hands-off default is about not second-guessing the uncle's code
+uninvited, not about refusing the user's own explicit requests to their
+own site:
 
 - `games/elisa.html` — built by the user's uncle for their cousin Elisa: a
   probability/statistics quiz with a dental-word-problems theme. Already
@@ -131,7 +135,24 @@ everything:
   Tibia: add named timers with a duration, each rings (Web Audio API
   chime) and optionally repeats; timer list persists in
   `localStorage['tibia-timers']`, a custom icon in
-  `localStorage['tibia-icon']`.
+  `localStorage['tibia-icon']`. **Modified once (Nov 2026)**, at the
+  user's own request, to fit ~3 timers on one phone screen at a glance
+  (their words: "usualmente uso 3"). Two changes: (1) a general
+  across-the-board shrink of the card's own padding/margins/font-sizes,
+  and of the page header/button-bar above the cards; (2) the bigger
+  win — each timer card now collapses its setup fields (duration
+  inputs, the "time left now" override, the sound picker) down to just
+  the name and the countdown while `.is-running`, via a `.row-setup`
+  class added to those three rows and a `.card.is-running .row-setup {
+  display:none; }` rule, toggled by `t.el.classList.add/remove
+  ('is-running')` in `start()`/`stop()`. That second change is why 3
+  fit at all — shrinking fonts alone got nowhere close (measured:
+  3 idle cards need ~1150px on a 664px-tall viewport; collapsing to
+  just name+clock+button while running gets a single card down to
+  ~160px, and 3 of those plus the header fit with room to spare).
+  Nothing is lost: stopping a timer instantly un-collapses it back to
+  the full, fully-editable layout — the fields are just not rendered
+  while there's nothing to configure.
 
 When a new version of either lands, or a brand-new third-party page is
 handed over, re-verify it's still side-effect-free (no

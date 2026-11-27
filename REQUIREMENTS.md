@@ -417,3 +417,22 @@ If the thing you remembered asking for and not getting is one of the two
     helper for the Ring change, and re-verified every combination's
     arithmetic (including the per-row breakdown summing to the total
     shown above it) with Playwright.
+
+## Nov 27 — shrinking the Tibia timer cards
+
+85. ✅ Asked for the timer cards in `games/tibia.html` to be smaller so
+    ~3 fit on her phone screen at once ("usualmente uso 3") — the
+    first user-requested edit to either third-party page (previously
+    hands-off except for swapping in a whole new version the uncle
+    sent). Measured first: shrinking fonts/padding alone wasn't
+    enough (3 idle cards need ~1150px on a 664px viewport). The real
+    fix was collapsing each card's setup fields (duration, time-left-
+    now override, sound picker) down to just name + countdown while a
+    timer is actually running, via a new `.is-running` class toggled
+    in `start()`/`stop()` — that alone gets a running card to ~160px,
+    comfortably fitting 3 plus the header. General padding/font trims
+    on top of that. Stopping a timer fully restores its setup fields,
+    nothing lost. Verified with Playwright: 3 added, all started, all
+    fit without scrolling; stopped one and confirmed its fields came
+    back; let one actually ring while collapsed and confirmed the
+    alert still fires correctly.
