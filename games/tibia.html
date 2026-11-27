@@ -9,42 +9,50 @@
 <style>
   :root { --bg:#1a120b; --panel:#2e2013; --edge:#7a5a2e; --gold:#e6c36a; --text:#efe2c6; --muted:#a89572; --green:#3fa34d; --red:#b53a2e; }
   * { box-sizing:border-box; }
-  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top,#2c1d10,var(--bg) 60%); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:16px 12px 40px; }
+  body { margin:0; min-height:100vh; background:radial-gradient(ellipse at top,#2c1d10,var(--bg) 60%); color:var(--text); font-family:system-ui,-apple-system,sans-serif; padding:8px 12px 40px; }
   main { width:min(100%,480px); margin:0 auto; }
-  h1 { font-family:'Cinzel',Georgia,serif; font-weight:700; font-size:26px; letter-spacing:.04em; text-align:center; color:var(--gold); margin:0; }
-  header { display:flex; align-items:center; justify-content:center; gap:10px; margin:6px 0 16px; }
+  h1 { font-family:'Cinzel',Georgia,serif; font-weight:700; font-size:20px; letter-spacing:.04em; text-align:center; color:var(--gold); margin:0; }
+  header { display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 8px; }
   #icon { display:flex; background:none; border:0; padding:0; cursor:pointer; }
   #icon img { width:40px; height:47px; object-fit:contain; image-rendering:pixelated; }
   .remind { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-bottom:14px; }
   .remind span { font-family:'Cinzel',Georgia,serif; font-size:13px; font-weight:500; padding:5px 10px; border:1px solid var(--edge); border-radius:999px; background:var(--panel); color:var(--gold); }
-  .bar-top { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px; align-items:center; }
+  .bar-top { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px; align-items:center; }
   .bar-top .lbl { color:var(--muted); font-size:13px; margin-right:2px; }
   button { font:inherit; cursor:pointer; border:1px solid var(--edge); border-radius:8px; background:#3d2a18; color:var(--text); padding:8px 12px; }
   button:active { transform:translateY(1px); }
   .spacer { flex:1; }
-  .card { background:var(--panel); border:2px solid var(--edge); border-radius:12px; padding:14px; margin-bottom:12px; box-shadow:inset 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.4); }
+  /* Compact cards, per explicit request: shrink enough that ~3 timers
+     fit on one phone screen without scrolling (padding/margins, the
+     big countdown number, field/label sizes -- everything below is
+     tighter than the original author's version on purpose). */
+  .card { background:var(--panel); border:2px solid var(--edge); border-radius:10px; padding:7px; margin-bottom:6px; box-shadow:inset 0 0 0 1px #000, 0 4px 14px rgba(0,0,0,.4); }
+  /* Collapsed while running -- see start()/stop() in the script. Only
+     the name and the countdown stay visible, so ~3 running timers fit
+     on one phone screen without scrolling (the user's actual ask). */
+  .card.is-running .row-setup { display:none; }
   .card.ring { animation:pulse .6s 4; border-color:var(--gold); }
   @keyframes pulse { 0%,100% { box-shadow:inset 0 0 0 1px #000, 0 0 0 rgba(230,195,106,0); } 50% { box-shadow:inset 0 0 0 1px #000, 0 0 22px rgba(230,195,106,.8); } }
-  .row { display:flex; gap:8px; align-items:center; }
-  .row + .row { margin-top:10px; }
-  input, select { font:inherit; background:var(--bg); color:var(--text); border:1px solid var(--edge); border-radius:8px; padding:7px 9px; min-width:0; }
-  input.name { flex:1; font-family:'Cinzel',Georgia,serif; font-size:17px; color:var(--gold); }
-  .fld { display:flex; flex-direction:column; gap:5px; width:100%; }
-  .fl { color:var(--muted); font-size:13px; }
-  .fl small { font-size:11px; opacity:.85; }
-  .ms { display:flex; gap:6px; align-items:center; color:var(--muted); }
-  .ms input { width:72px; text-align:center; }
-  .icon { padding:7px 10px; }
-  .clock { text-align:center; margin:10px 0 6px; }
-  .clock .lbl { color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.12em; }
-  .left { font-size:52px; font-weight:300; font-variant-numeric:tabular-nums; line-height:1.1; }
-  .prog { height:8px; background:#120c07; border:1px solid var(--edge); border-radius:6px; overflow:hidden; margin-top:6px; }
+  .row { display:flex; gap:6px; align-items:center; }
+  .row + .row { margin-top:6px; }
+  input, select { font:inherit; background:var(--bg); color:var(--text); border:1px solid var(--edge); border-radius:7px; padding:5px 7px; min-width:0; }
+  input.name { flex:1; font-family:'Cinzel',Georgia,serif; font-size:15px; color:var(--gold); }
+  .fld { display:flex; flex-direction:column; gap:3px; width:100%; }
+  .fl { color:var(--muted); font-size:11px; }
+  .fl small { font-size:9.5px; opacity:.85; }
+  .ms { display:flex; gap:5px; align-items:center; color:var(--muted); }
+  .ms input { width:58px; text-align:center; }
+  .icon { padding:5px 8px; }
+  .clock { text-align:center; margin:4px 0 2px; }
+  .clock .lbl { color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.12em; }
+  .left { font-size:26px; font-weight:300; font-variant-numeric:tabular-nums; line-height:1.1; }
+  .prog { height:5px; background:#120c07; border:1px solid var(--edge); border-radius:5px; overflow:hidden; margin-top:3px; }
   .prog i { display:block; height:100%; width:100%; background:var(--green); transition:width .25s linear; }
-  .msg { min-height:20px; font-size:14px; color:var(--gold); margin-top:8px; font-weight:600; }
-  label { display:flex; align-items:center; gap:6px; color:var(--muted); font-size:14px; }
+  .msg { min-height:14px; font-size:11px; color:var(--gold); margin-top:3px; font-weight:600; }
+  label { display:flex; align-items:center; gap:5px; color:var(--muted); font-size:12px; }
   .durfmt { color:var(--text); font-variant-numeric:tabular-nums; }
   select { flex:1; }
-  .go { width:100%; margin-top:12px; padding:13px; font-size:17px; font-weight:700; background:var(--green); border-color:#2b7a36; color:#fff; }
+  .go { width:100%; margin-top:6px; padding:7px; font-size:14px; font-weight:700; background:var(--green); border-color:#2b7a36; color:#fff; }
   .go.running { background:var(--red); border-color:#8a2a20; }
   .note { text-align:center; color:var(--muted); font-size:12px; margin-top:14px; }
 </style>
@@ -91,13 +99,13 @@
       '<div class="prog"><i></i></div>' +
       '<div class="msg"></div>' +
     '</div>' +
-    '<div class="row"><div class="fld"><span class="fl">Total time of the item</span>' +
+    '<div class="row row-setup"><div class="fld"><span class="fl">Total time of the item</span>' +
       '<span class="ms"><input class="tm" type="number" min="0" max="1440" inputmode="numeric" aria-label="Total minutes"> min ' +
       '<input class="ts" type="number" min="0" max="59" inputmode="numeric" aria-label="Total seconds"> sec</span></div></div>' +
-    '<div class="row"><div class="fld"><span class="fl">Time left now <small>(optional, for an item already in use; clears after Start)</small></span>' +
+    '<div class="row row-setup"><div class="fld"><span class="fl">Time left now <small>(optional, for an item already in use; clears after Start)</small></span>' +
       '<span class="ms"><input class="sm" type="number" min="0" max="1440" inputmode="numeric" placeholder="0" aria-label="Minutes left"> min ' +
       '<input class="ss" type="number" min="0" max="59" inputmode="numeric" placeholder="0" aria-label="Seconds left"> sec</span></div></div>' +
-    '<div class="row">' +
+    '<div class="row row-setup">' +
       '<select class="snd" aria-label="Sound"></select>' +
       '<button class="icon prev" title="Preview sound">🔊</button>' +
       '<label><input type="checkbox" class="rep"> Repeat</label>' +
@@ -195,12 +203,18 @@
     lockInputs(t, true);
     t.msgEl.textContent = '';
     draw(t, first);
+    // Collapse the setup fields (duration/sound/etc.) while running --
+    // compact enough to see several running timers at once on one
+    // screen, since none of that is needed once it's already counting
+    // down. Everything reappears on Stop, fully editable as before.
+    t.el.classList.add('is-running');
   }
 
   function stop(t, expired) {
     t.running = false;
     t.go.textContent = 'Start'; t.go.classList.remove('running');
     lockInputs(t, false);
+    t.el.classList.remove('is-running');
     if (expired) { draw(t, 0); } else { showIdle(t); t.msgEl.textContent = ''; }
   }
 
