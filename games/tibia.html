@@ -37,6 +37,9 @@
   .row + .row { margin-top:6px; }
   input, select { font:inherit; background:var(--bg); color:var(--text); border:1px solid var(--edge); border-radius:7px; padding:5px 7px; min-width:0; }
   input.name { flex:1; font-family:'Cinzel',Georgia,serif; font-size:15px; color:var(--gold); }
+  /* Once it's running the name is locked (see lockInputs) -- make it
+     actually look like plain text instead of a textbox, per request. */
+  input.name:disabled { border-color:transparent; background:transparent; padding-left:0; opacity:1; -webkit-text-fill-color:var(--gold); }
   .fld { display:flex; flex-direction:column; gap:3px; width:100%; }
   .fl { color:var(--muted); font-size:11px; }
   .fl small { font-size:9.5px; opacity:.85; }
@@ -44,7 +47,15 @@
   .ms input { width:58px; text-align:center; }
   .icon { padding:5px 8px; }
   .clock { text-align:center; margin:4px 0 2px; }
+  .clock-head { display:flex; align-items:center; justify-content:center; gap:8px; }
   .clock .lbl { color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.12em; }
+  /* Small stop control next to "Time left" instead of the big
+     full-width red button -- only shown while running (the big
+     green "Start" button below is hidden at the same time, see
+     .card.is-running .go). */
+  .stopmini { display:none; font-size:10px; padding:2px 8px; border-radius:999px; background:transparent; border:1px solid var(--red); color:var(--red); }
+  .card.is-running .stopmini { display:inline-block; }
+  .card.is-running .go { display:none; }
   .left { font-size:26px; font-weight:300; font-variant-numeric:tabular-nums; line-height:1.1; }
   .prog { height:5px; background:#120c07; border:1px solid var(--edge); border-radius:5px; overflow:hidden; margin-top:3px; }
   .prog i { display:block; height:100%; width:100%; background:var(--green); transition:width .25s linear; }
@@ -94,7 +105,7 @@
       '<button class="icon del" title="Remove timer">✕</button>' +
     '</div>' +
     '<div class="clock">' +
-      '<div class="lbl">Time left</div>' +
+      '<div class="clock-head"><span class="lbl">Time left</span><button class="stopmini" type="button">Stop</button></div>' +
       '<div class="left">0:00</div>' +
       '<div class="prog"><i></i></div>' +
       '<div class="msg"></div>' +
@@ -184,7 +195,7 @@
 
   function firstRound(t) { return (t.startSec > 0) ? Math.min(t.startSec, t.dur) : t.dur; }
   function showIdle(t) { draw(t, firstRound(t)); }
-  function lockInputs(t, lock) { [t.tm, t.ts, t.sm, t.ss].forEach(function (i) { i.disabled = lock; }); }
+  function lockInputs(t, lock) { [t.nameEl, t.tm, t.ts, t.sm, t.ss].forEach(function (i) { i.disabled = lock; }); }
   function setMS(mEl, sEl, total, always) {
     if (!always && !total) { mEl.value = ''; sEl.value = ''; return; }
     mEl.value = Math.floor(total / 60); sEl.value = total % 60;
@@ -250,6 +261,7 @@
     t.sndEl = el.querySelector('.snd');
     t.repEl = el.querySelector('.rep');
     t.go = el.querySelector('.go');
+    t.stopMini = el.querySelector('.stopmini');
 
     SOUNDS.forEach(function (s, i) {
       var o = document.createElement('option'); o.value = i; o.textContent = s.name; t.sndEl.appendChild(o);
@@ -273,6 +285,7 @@
     t.repEl.addEventListener('change', function () { t.repeat = t.repEl.checked; save(); });
     el.querySelector('.prev').addEventListener('click', function () { chime(t.sound); });
     t.go.addEventListener('click', function () { t.running ? stop(t) : start(t); });
+    t.stopMini.addEventListener('click', function () { stop(t); });
     el.querySelector('.del').addEventListener('click', function () {
       clearTimeout(t.msgTimer);
       timers.splice(timers.indexOf(t), 1);

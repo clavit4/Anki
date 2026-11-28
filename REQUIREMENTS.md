@@ -436,3 +436,15 @@ If the thing you remembered asking for and not getting is one of the two
     fit without scrolling; stopped one and confirmed its fields came
     back; let one actually ring while collapsed and confirmed the
     alert still fires correctly.
+86. ✅ *(next day)* Liked the collapse, but two follow-up fixes: the
+    full-width red Stop button while running looked out of place —
+    replaced with a small pill-style "Stop" button next to the "Time
+    left" label instead (the big green "Start" button still shows,
+    full-width, while idle; only the running state changes). And the
+    name shouldn't look like an editable textbox once it's running
+    and locked — added it to `lockInputs()` (it wasn't disabled
+    before, just visually still a box) and styled `input.name:disabled`
+    to drop its border/background, so it reads as plain gold text
+    instead. Also asked for UI alternatives/design ideas for the
+    cards in general — exploratory, answered in chat, no
+    implementation yet pending a chosen direction.

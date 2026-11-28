@@ -154,6 +154,22 @@ own site:
   the full, fully-editable layout — the fields are just not rendered
   while there's nothing to configure.
 
+  Modified again the next day, two follow-up fixes to that same
+  running-state collapse: the full-width red "Stop" button looked out
+  of place, so a small pill-style `.stopmini` button next to the
+  "Time left" label replaces it while running (`.card.is-running
+  .go { display:none; }` hides the big one, `.card.is-running
+  .stopmini` shows the small one — idle state is unaffected, still
+  the big green "Start" button). And the name input wasn't actually
+  disabled while running (only `tm`/`ts`/`sm`/`ss` were, per the
+  original `lockInputs()`), so it still looked and behaved like an
+  editable textbox even though editing it mid-countdown made no
+  sense — added `nameEl` to `lockInputs()` and styled
+  `input.name:disabled` to drop its border/background (including an
+  explicit `-webkit-text-fill-color` override, since iOS Safari dims
+  disabled-input text by default regardless of a `color` override),
+  so it now reads as plain text once running.
+
 When a new version of either lands, or a brand-new third-party page is
 handed over, re-verify it's still side-effect-free (no
 `fetch`/`XMLHttpRequest`/external `<script src>`/`eval`) before
