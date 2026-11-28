@@ -170,6 +170,31 @@ own site:
   disabled-input text by default regardless of a `color` override),
   so it now reads as plain text once running.
 
+  Modified a third time the same day, after being asked for UI
+  design alternatives and picking "lean further into the Tibia theme"
+  over a flat/minimal reskin or a list-based layout: added a
+  per-timer icon. `ICONS` (an id -> inline-SVG-string map: sword,
+  potion, scroll, shield, food, spell) and `ICON_ORDER` (display
+  order) live at the top of the script; each icon is a small flat
+  SVG using the same visual language as the header's own flask icon
+  (gold/muted stroke colors, simple flat shapes), not literal pixel
+  art bitmaps. Every card gets a `.icon-pick` row of swatch buttons
+  (built in `addTimer()` from `ICON_ORDER`) and a `.ticon` span next
+  to the name that always shows the chosen one — deliberately not a
+  `.row-setup` element, so the icon stays visible even while the card
+  is collapsed/running, unlike the picker row itself. `setIconFor(t,
+  id)` updates both the display and the swatch row's `.sel`
+  highlight; `t.icon` is persisted in `localStorage['tibia-timers']`
+  alongside the existing fields, defaulting to `'potion'` for a
+  config that doesn't name a known icon (covers both brand-new
+  timers and anything saved before this existed). Also gave `.card`
+  a subtle gradient background and an inset highlight border
+  (`.card::before`) for a more carved/beveled game-panel look instead
+  of the previous flat rectangle — note the `.ring` pulse
+  `@keyframes` had to be updated to include the same base shadow
+  layers, or the glow animation would flash the card flat for its
+  duration and then snap back to beveled when it finished.
+
 When a new version of either lands, or a brand-new third-party page is
 handed over, re-verify it's still side-effect-free (no
 `fetch`/`XMLHttpRequest`/external `<script src>`/`eval`) before

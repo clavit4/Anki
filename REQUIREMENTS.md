@@ -448,3 +448,15 @@ If the thing you remembered asking for and not getting is one of the two
     instead. Also asked for UI alternatives/design ideas for the
     cards in general — exploratory, answered in chat, no
     implementation yet pending a chosen direction.
+87. ✅ *(same day)* Picked a direction from the offered options: lean
+    further into the Tibia theme rather than go minimal/flat or
+    restructure into a list. Implemented: a small per-timer icon
+    (sword/potion/scroll/shield/food/spell — flat SVGs matching the
+    header flask's own visual language) picked from a swatch row,
+    shown next to the name at all times including the collapsed
+    running state, persisted per timer in `localStorage['tibia-
+    timers']`; and a more "carved game-panel" card frame (subtle
+    gradient background + an inset highlight border line) instead of
+    the previous flat rectangle. Verified the icon picker, its
+    persistence across reload, and that 3 running timers (each with a
+    different icon) still fit on one screen exactly as before.
