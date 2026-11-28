@@ -195,6 +195,21 @@ own site:
   layers, or the glow animation would flash the card flat for its
   duration and then snap back to beveled when it finished.
 
+  Modified a fourth time the next day: didn't like the stop-pill next
+  to "Time left" after all, wanted a bare ✕ at the top-right corner
+  instead, and separately wanted the existing white ✕ delete button
+  gone and the name bigger. Those turned out to be the same button —
+  `.corner-x` (renamed from `.del`) is now dual-purpose: deletes the
+  timer while idle (unchanged behavior), and while `.is-running` gets
+  re-colored red (`.card.is-running .corner-x`) and its click handler
+  branches to `stop(t)` instead of deleting — same physical element,
+  same position, so there's no second button and no layout shift
+  between states. `start()`/`stop()` also swap its `title` attribute
+  ("Stop" / "Remove timer") so the change isn't purely a silent color
+  swap. The `.stopmini` pill from the previous round is gone
+  entirely — `.clock-head` reverted to just the plain "Time left"
+  label. `input.name`'s font-size went 15px → 20px.
+
 When a new version of either lands, or a brand-new third-party page is
 handed over, re-verify it's still side-effect-free (no
 `fetch`/`XMLHttpRequest`/external `<script src>`/`eval`) before

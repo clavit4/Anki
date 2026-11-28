@@ -47,7 +47,7 @@
   .row { display:flex; gap:6px; align-items:center; }
   .row + .row { margin-top:6px; }
   input, select { font:inherit; background:var(--bg); color:var(--text); border:1px solid var(--edge); border-radius:7px; padding:5px 7px; min-width:0; }
-  input.name { flex:1; font-family:'Cinzel',Georgia,serif; font-size:15px; color:var(--gold); }
+  input.name { flex:1; font-family:'Cinzel',Georgia,serif; font-size:20px; color:var(--gold); }
   /* Once it's running the name is locked (see lockInputs) -- make it
      actually look like plain text instead of a textbox, per request. */
   input.name:disabled { border-color:transparent; background:transparent; padding-left:0; opacity:1; -webkit-text-fill-color:var(--gold); }
@@ -58,14 +58,12 @@
   .ms input { width:58px; text-align:center; }
   .icon { padding:5px 8px; }
   .clock { text-align:center; margin:4px 0 2px; }
-  .clock-head { display:flex; align-items:center; justify-content:center; gap:8px; }
   .clock .lbl { color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.12em; }
-  /* Small stop control next to "Time left" instead of the big
-     full-width red button -- only shown while running (the big
-     green "Start" button below is hidden at the same time, see
-     .card.is-running .go). */
-  .stopmini { display:none; font-size:10px; padding:2px 8px; border-radius:999px; background:transparent; border:1px solid var(--red); color:var(--red); }
-  .card.is-running .stopmini { display:inline-block; }
+  /* The top-right corner button is dual-purpose: ✕ to delete while
+     idle (unchanged), recolored red and re-wired to ✕ = Stop while
+     running -- same physical spot, no layout shift, so there's no
+     separate full-width red button or extra pill anymore. */
+  .card.is-running .corner-x { border-color:var(--red); color:var(--red); }
   .card.is-running .go { display:none; }
   .left { font-size:26px; font-weight:300; font-variant-numeric:tabular-nums; line-height:1.1; }
   .prog { height:5px; background:#120c07; border:1px solid var(--edge); border-radius:5px; overflow:hidden; margin-top:3px; }
@@ -126,10 +124,10 @@
     '<div class="row">' +
       '<span class="ticon"></span>' +
       '<input class="name" maxlength="24" aria-label="Timer name">' +
-      '<button class="icon del" title="Remove timer">✕</button>' +
+      '<button class="icon corner-x" type="button" title="Remove timer">✕</button>' +
     '</div>' +
     '<div class="clock">' +
-      '<div class="clock-head"><span class="lbl">Time left</span><button class="stopmini" type="button">Stop</button></div>' +
+      '<div class="lbl">Time left</div>' +
       '<div class="left">0:00</div>' +
       '<div class="prog"><i></i></div>' +
       '<div class="msg"></div>' +
@@ -251,6 +249,7 @@
     // screen, since none of that is needed once it's already counting
     // down. Everything reappears on Stop, fully editable as before.
     t.el.classList.add('is-running');
+    t.cornerX.title = 'Stop';
   }
 
   function stop(t, expired) {
@@ -258,6 +257,7 @@
     t.go.textContent = 'Start'; t.go.classList.remove('running');
     lockInputs(t, false);
     t.el.classList.remove('is-running');
+    t.cornerX.title = 'Remove timer';
     if (expired) { draw(t, 0); } else { showIdle(t); t.msgEl.textContent = ''; }
   }
 
@@ -294,7 +294,7 @@
     t.sndEl = el.querySelector('.snd');
     t.repEl = el.querySelector('.rep');
     t.go = el.querySelector('.go');
-    t.stopMini = el.querySelector('.stopmini');
+    t.cornerX = el.querySelector('.corner-x');
     t.ticonEl = el.querySelector('.ticon');
     t.pickEl = el.querySelector('.icon-pick');
 
@@ -329,8 +329,10 @@
     t.repEl.addEventListener('change', function () { t.repeat = t.repEl.checked; save(); });
     el.querySelector('.prev').addEventListener('click', function () { chime(t.sound); });
     t.go.addEventListener('click', function () { t.running ? stop(t) : start(t); });
-    t.stopMini.addEventListener('click', function () { stop(t); });
-    el.querySelector('.del').addEventListener('click', function () {
+    // Dual-purpose: while idle this deletes the timer; while running it
+    // stops it instead (see start()/stop() for the title/label swap).
+    t.cornerX.addEventListener('click', function () {
+      if (t.running) { stop(t); return; }
       clearTimeout(t.msgTimer);
       timers.splice(timers.indexOf(t), 1);
       el.remove(); save();

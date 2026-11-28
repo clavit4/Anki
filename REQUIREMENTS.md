@@ -460,3 +460,15 @@ If the thing you remembered asking for and not getting is one of the two
     the previous flat rectangle. Verified the icon picker, its
     persistence across reload, and that 3 running timers (each with a
     different icon) still fit on one screen exactly as before.
+88. ✅ *(next day)* Didn't like the card after all: wanted the stop
+    control at the top-right corner as a bare ✕ (not a pill that says
+    "Stop"), the existing white ✕ delete button gone, and the name
+    bigger. Realized these two asks describe the same button: made
+    the corner ✕ dual-purpose — deletes the timer while idle
+    (unchanged), restyled red and rewired to stop it instead while
+    running, same physical spot, no layout shift. Removed the
+    `.stopmini` pill next to "Time left" entirely (that slot is just
+    the label again now). Name font-size 15px → 20px. Verified:
+    corner-✕ still deletes while idle, stops (not deletes) while
+    running, and its title attribute swaps between "Remove timer"/
+    "Stop" so it's not just a silent color change.
