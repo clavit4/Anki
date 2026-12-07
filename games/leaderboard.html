@@ -3,156 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1a120b">
+<meta name="theme-color" content="#2b1d12">
 <title>Leaderboard</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  /* Same Tibia theme/palette as games/tibia.html (Cinzel font, dark
-     leather background, gold/parchment accents, carved-panel cards) --
-     this page was reskinned to match it on request, deliberately
-     breaking from the site's own mint/charcoal style.css, same as
-     tibia.html and elisa.html already do for their own pages. */
-  :root { --bg:#1a120b; --panel:#2e2013; --edge:#7a5a2e; --gold:#e6c36a; --text:#efe2c6; --muted:#a89572; --silver:#c7cdd6; --bronze:#c98a4b; }
+  /* Recreates the classic Tibia.com Highscores panel look (dark brown
+     header bar + "Last Update" on the right, mid-brown column-header
+     row, cream/tan striped body rows, blue name links) rather than any
+     of the earlier from-scratch themes -- this is a direct reference
+     match, picked after several rejected original designs. See
+     CLAUDE.md's "games/leaderboard.html" section for that history. */
+  :root { --panel-border:#2b1d12; --header-dark:#4a3826; --col-header:#9c7b4f; --row-a:#ecdfc0; --row-b:#e0cfa0; --ink:#2b1d12; --link:#1a4fa0; --muted:#6b5a3f; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
-    background: radial-gradient(ellipse at top, #2c1d10, var(--bg) 60%);
-    color: var(--text);
-    font-family: system-ui, -apple-system, sans-serif;
-    padding: 8px 14px 40px;
+    background: #1a120b;
+    color: var(--ink);
+    font-family: Verdana, Arial, sans-serif;
+    padding: 10px;
   }
-  main { width: min(100%, 480px); margin: 0 auto; }
   .back-link {
     display: inline-block;
     background: none;
     border: 0;
-    color: var(--muted);
+    color: #cbb892;
     font: inherit;
-    font-size: 13px;
-    padding: 6px 0;
-    margin-bottom: 4px;
+    font-size: 12px;
+    padding: 6px 2px;
+    margin-bottom: 8px;
     cursor: pointer;
   }
-  .back-link:active { color: var(--gold); }
-  header { text-align: center; margin: 2px 0 18px; }
-  h1 {
-    font-family: 'Cinzel', Georgia, serif;
-    font-weight: 700;
-    font-size: 26px;
-    letter-spacing: .04em;
-    color: var(--gold);
-    margin: 0;
-  }
-  .tagline { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
-  .lb-state {
-    background: linear-gradient(160deg, #36271a, var(--panel) 45%);
-    border: 2px solid var(--edge);
-    border-radius: 10px;
-    padding: 22px 16px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 14px;
-    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,224,170,.12), inset 0 -1px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.4);
-  }
-  .lb-state.is-error { border-color: #8a2a20; color: var(--text); }
-  .lb-state.is-error p { margin: 0 0 4px; color: var(--gold); font-weight: 600; }
-  .lb-state.is-error small { color: var(--muted); font-size: 12px; }
-  .lb-refresh-btn {
-    margin-top: 12px;
-    padding: 8px 16px;
-    font: inherit;
-    background: #3d2a18;
-    border: 1px solid var(--edge);
-    border-radius: 8px;
-    color: var(--gold);
-    cursor: pointer;
-  }
-  .lb-list { display: flex; flex-direction: column; gap: 7px; }
-  .lb-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 12px;
-    background: linear-gradient(160deg, #36271a, var(--panel) 45%);
-    border: 2px solid var(--edge);
-    border-radius: 10px;
-    position: relative;
-    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,224,170,.12), inset 0 -1px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.4);
-  }
-  .lb-row::before {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    border: 1px solid rgba(230,195,106,.22);
-    border-radius: 7px;
-    pointer-events: none;
-  }
-  /* Top 3 get a medal-colored rank badge instead of a plain number --
-     gold/silver/bronze, matching this page's own palette tokens -- and
-     a brighter border so the podium stands out at a glance. */
-  .lb-row.rank-1 { border-color: var(--gold); box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,224,170,.12), inset 0 -1px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.4), 0 0 18px -4px rgba(230,195,106,.5); }
-  .lb-row.rank-2 { border-color: var(--silver); }
-  .lb-row.rank-3 { border-color: var(--bronze); }
-  .lb-rank {
-    width: 26px;
-    height: 26px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    font-family: 'Cinzel', Georgia, serif;
-    font-weight: 700;
-    font-size: 13px;
-    color: var(--muted);
-    background: #1c130b;
-    border: 1px solid var(--edge);
-  }
-  .lb-row.rank-1 .lb-rank { color: #1a120b; background: var(--gold); border-color: var(--gold); }
-  .lb-row.rank-2 .lb-rank { color: #1a120b; background: var(--silver); border-color: var(--silver); }
-  .lb-row.rank-3 .lb-rank { color: #1a120b; background: var(--bronze); border-color: var(--bronze); }
-  .lb-name {
-    flex: 1;
-    min-width: 0;
-    color: var(--text);
-    font-size: 15px;
+  .panel {
+    max-width: 480px;
+    margin: 0 auto;
+    border: 2px solid var(--panel-border);
+    border-radius: 4px;
     overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    box-shadow: 0 4px 16px rgba(0,0,0,.5);
   }
-  .lb-levels {
-    flex-shrink: 0;
+  .panel-header {
+    background: linear-gradient(180deg, #5a4530, var(--header-dark) 60%, #2b1d12);
+    color: #f1e6cf;
+    padding: 8px 10px;
     display: flex;
-    align-items: center;
-    gap: 4px;
-    font-family: 'Cinzel', Georgia, serif;
-    font-weight: 700;
-    color: var(--gold);
-    font-size: 15px;
+    align-items: baseline;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 2px solid #1d140c;
   }
-  .lb-levels svg { flex-shrink: 0; }
-  .lb-meta {
-    margin-top: 14px;
+  .panel-header .updated { font-size: 10px; font-weight: normal; color: #cbb892; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; table-layout: fixed; }
+  col.rank { width: 46px; }
+  col.lvl { width: 108px; }
+  thead th {
+    background: var(--col-header);
+    color: #fbf3e2;
+    font-weight: bold;
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid #5c4526;
+  }
+  thead th.num, tbody td.num { text-align: center; }
+  tbody tr:nth-child(odd) { background: var(--row-a); }
+  tbody tr:nth-child(even) { background: var(--row-b); }
+  tbody td { padding: 7px 8px; border-bottom: 1px solid rgba(43,29,18,.12); white-space: nowrap; }
+  td.rank { color: var(--muted); width: 1%; text-align: center; font-weight: bold; }
+  td.name { color: var(--link); font-weight: bold; overflow: hidden; text-overflow: ellipsis; }
+  td.lvl { text-align: right; font-variant-numeric: tabular-nums; }
+  td.lvl .arrow { color: var(--muted); margin: 0 3px; }
+  td.lvl .to { font-weight: bold; }
+  .lb-state {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--row-a);
+    border: 2px solid var(--panel-border);
+    border-radius: 4px;
+    padding: 20px 14px;
     text-align: center;
     color: var(--muted);
-    font-size: 11px;
+    font-size: 13px;
+  }
+  .lb-state.is-error p { margin: 0 0 4px; color: var(--ink); font-weight: bold; }
+  .lb-refresh-btn {
+    margin-top: 10px;
+    padding: 7px 14px;
+    font: inherit;
+    background: var(--col-header);
+    border: 1px solid var(--panel-border);
+    border-radius: 3px;
+    color: #fbf3e2;
+    cursor: pointer;
   }
 </style>
 </head>
 <body>
-<main>
-  <button class="back-link" id="backBtn" type="button">&larr; Home</button>
-  <header>
-    <h1>Leaderboard</h1>
-    <p class="tagline">Top levelers in the guild — last 7 days</p>
-  </header>
-
-  <div id="lbContent">
-    <div class="lb-state" id="lbLoading">Loading…</div>
-  </div>
-</main>
+<button class="back-link" id="backBtn" type="button">&larr; Home</button>
+<div id="lbContent">
+  <div class="lb-state" id="lbLoading">Loading…</div>
+</div>
 
 <script>
 'use strict';
@@ -163,24 +112,9 @@
 // running scripts/update-leaderboard-data.js). That script fetches
 // guildstats.eu's guild activity log SERVER-SIDE (a GitHub Actions
 // runner isn't a browser, so it's never subject to CORS) and writes
-// this JSON with the leaderboard already computed.
-//
-// This deliberately replaced an earlier client-side approach that
-// fetched guildstats.eu directly from this page via public CORS-proxy
-// passthroughs (corsproxy.io/allorigins.win/thingproxy) -- that worked
-// but depended on free third-party relays the user didn't want to rely
-// on ("no uses un proxy raro"). Reading a same-origin static file has
-// no CORS question to begin with. The tradeoff: the leaderboard now
-// only updates whenever the Action last ran (every hour, per its cron),
-// not live on every page load -- shown via the "Updated" timestamp
-// below, which is JSON's own generatedAt, not the viewer's local clock.
+// this JSON with the leaderboard already computed, including each
+// character's fromLevel/toLevel span for the window.
 var DATA_URL = 'leaderboard-data.json';
-
-// A small level-up chevron (same flat/gold-outlined visual language as
-// games/tibia.html's own icon set) shown next to each level count,
-// instead of a bare "+N" -- purely decorative, reinforces "levels
-// gained" at a glance.
-var LEVEL_UP_ICON = '<svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 5l9 9h-6v6H9v-6H3z" fill="currentColor"/></svg>';
 
 var $ = function (id) { return document.getElementById(id); };
 var contentEl = $('lbContent');
@@ -191,8 +125,7 @@ function renderError(err) {
   contentEl.innerHTML =
     '<div class="lb-state is-error">' +
     '<p>Could not load leaderboard data.</p>' +
-    '<small>' + (err && err.message ? err.message : 'Unknown error') +
-    ' — the scheduled GitHub Action that generates leaderboard-data.json may not have run yet.</small>' +
+    (err && err.message ? err.message : 'Unknown error') +
     '<br><button class="lb-refresh-btn" type="button" id="lbRetryBtn">Try again</button>' +
     '</div>';
   $('lbRetryBtn').addEventListener('click', load);
@@ -204,18 +137,28 @@ function renderLeaderboard(data) {
     contentEl.innerHTML = '<div class="lb-state">No level-ups in the guild log in the last 7 days.</div>';
     return;
   }
-  var html = '<div class="lb-list">';
+  var updated = data.generatedAt ? timeAgo(data.generatedAt) : 'unknown';
+  var html = '<div class="panel">' +
+    '<div class="panel-header"><span>Highscores</span><span class="updated">Last update: ' + updated + '</span></div>' +
+    '<table><colgroup><col class="rank"><col><col class="lvl"></colgroup>' +
+    '<thead><tr><th class="num">Rank</th><th>Name</th><th>Lvl</th></tr></thead><tbody>';
   board.forEach(function (entry, i) {
-    var rank = i + 1;
-    html += '<div class="lb-row' + (rank <= 3 ? ' rank-' + rank : '') + '">' +
-      '<span class="lb-rank">' + rank + '</span>' +
-      '<span class="lb-name">' + entry.name + '</span>' +
-      '<span class="lb-levels">' + LEVEL_UP_ICON + entry.levels + '</span>' +
-      '</div>';
+    html += '<tr>' +
+      '<td class="rank">' + (i + 1) + '</td>' +
+      '<td class="name">' + entry.name + '</td>' +
+      '<td class="lvl">' + entry.fromLevel + '<span class="arrow">&gt;</span><span class="to">' + entry.toLevel + '</span></td>' +
+      '</tr>';
   });
-  var updated = data.generatedAt ? new Date(data.generatedAt).toLocaleString() : 'unknown';
-  html += '</div><p class="lb-meta">Updated ' + updated + '</p>';
+  html += '</tbody></table></div>';
   contentEl.innerHTML = html;
+}
+
+function timeAgo(iso) {
+  var mins = Math.round((Date.now() - new Date(iso).getTime()) / 60000);
+  if (mins < 1) return 'just now';
+  if (mins < 60) return mins + ' minute' + (mins === 1 ? '' : 's') + ' ago';
+  var hours = Math.round(mins / 60);
+  return hours + ' hour' + (hours === 1 ? '' : 's') + ' ago';
 }
 
 async function load() {

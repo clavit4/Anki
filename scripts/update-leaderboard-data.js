@@ -60,10 +60,12 @@ function parseLogFragment(html) {
     const iconMatch = row.match(/fa-(caret-up|sign-out-alt)/);
     const nameMatch = row.match(/href="character\/[^"]*"[^>]*>([^<]+)</);
     const timeMatch = row.match(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/);
-    if (!iconMatch || !nameMatch || !timeMatch) continue;
+    const levelMatch = row.match(/lvl\s*(\d+)/i);
+    if (!iconMatch || !nameMatch || !timeMatch || !levelMatch) continue;
     entries.push({
       name: nameMatch[1].trim(),
       time: timeMatch[1],
+      level: parseInt(levelMatch[1], 10),
       isLevelUp: iconMatch[1] === 'caret-up',
     });
   }
@@ -99,19 +101,32 @@ async function fetchRecentLogEntries() {
   return all.filter((e) => toTimestamp(e.time) >= cutoff);
 }
 
-// Levels gained = count of level-up log entries per character in the
-// window (not highest-minus-lowest level seen) -- Tibia always levels
-// up one level at a time, confirmed from the original pasted sample
-// where every character's consecutive level-up entries increment the
-// shown level by exactly 1. See CLAUDE.md for the full reasoning.
+// Per character: fromLevel/toLevel span the actual level-up entries
+// seen in the window (toLevel = highest level reached, fromLevel = one
+// below the lowest level-up seen -- i.e. the level they were at right
+// before their first level-up inside the window), shown as e.g.
+// "216 > 243" per the user's own requested format. `levels` (toLevel -
+// fromLevel) is what the leaderboard is still ranked by, same metric
+// as before -- Tibia always levels up one level at a time, confirmed
+// from the original pasted sample where every character's consecutive
+// level-up entries increment the shown level by exactly 1, so this is
+// equivalent to counting level-up entries but also gives real
+// before/after numbers to display. See CLAUDE.md for the full
+// reasoning.
 function buildLeaderboard(entries) {
-  const counts = {};
+  const levelsByName = {};
   for (const e of entries) {
     if (!e.isLevelUp) continue;
-    counts[e.name] = (counts[e.name] || 0) + 1;
+    if (!levelsByName[e.name]) levelsByName[e.name] = [];
+    levelsByName[e.name].push(e.level);
   }
-  return Object.keys(counts)
-    .map((name) => ({ name, levels: counts[name] }))
+  return Object.keys(levelsByName)
+    .map((name) => {
+      const seen = levelsByName[name];
+      const toLevel = Math.max(...seen);
+      const fromLevel = Math.min(...seen) - 1;
+      return { name, fromLevel, toLevel, levels: toLevel - fromLevel };
+    })
     .sort((a, b) => b.levels - a.levels || a.name.localeCompare(b.name));
 }
 
