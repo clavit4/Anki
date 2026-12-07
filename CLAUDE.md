@@ -345,23 +345,21 @@ The third and fourth pages are **not** third-party — built from scratch in thi
   alphabetically by name (arbitrary but deterministic — the user didn't
   specify a tiebreaker).
 
-  **Unverified: live CORS behavior.** Even once the parser is correct,
-  the *deployed* page's own `fetch()` call runs in the user's browser on
-  the `clavit4.github.io` origin, cross-origin from `guildstats.eu` —
-  something this sandboxed session cannot test either way (same network
-  block that stopped fetching the data in the first place; a
-  Playwright-in-sandbox check would hit the identical wall, not a real
-  CORS check). If `guildstats.eu` doesn't send
-  `Access-Control-Allow-Origin` for arbitrary origins (plausible, since
-  this endpoint looks built only for the site's own same-origin use),
-  the live fetch will fail in the user's real browser with a generic
-  network error, caught by the page's own error state (`renderError()`,
-  with a "Try again" button) but not fixable from this repo alone. The
-  deliberately-not-yet-added fallback, if the user reports this
-  happening: route the request through a public CORS-proxy intermediary
-  (e.g. `corsproxy.io`, `allorigins.win`) by prefixing `GUILD_LOG_BASE`.
-  Not added speculatively since it's an extra third-party dependency the
-  live failure hasn't yet confirmed is actually needed.
+  **CORS**: confirmed broken on first deploy — the user tested on their
+  phone and got a CORS error, meaning `guildstats.eu` does not send
+  `Access-Control-Allow-Origin` for the `clavit4.github.io` origin (this
+  session's own network block meant it could never be tested ahead of
+  time; the user's real-device test was the only way to find out).
+  Fixed by routing every request through `proxiedUrl()` — wraps the real
+  `guildstats.eu` URL as `https://api.allorigins.win/raw?url=<encoded>`,
+  which fetches server-side on allorigins' end and returns the body with
+  its own permissive CORS headers. This is a real third-party dependency
+  now (uptime/rate-limits outside this repo's control) — if the
+  leaderboard starts erroring again later, check whether allorigins.win
+  itself is down/rate-limiting before assuming guildstats.eu changed
+  anything; the fix in that case is swapping `proxiedUrl()` for a
+  different public CORS-proxy passthrough (e.g. `corsproxy.io`), not
+  re-diagnosing CORS from scratch.
 
   **Verified without network access**: the parsing/pagination/aggregation
   logic itself (`parseLogFragment`/`fetchRecentLogEntries`/
