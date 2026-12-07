@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0e0d">
+<title>Leaderboard</title>
+<link rel="stylesheet" href="../style.css?v=35">
+<style>
+  .lb-section { margin-bottom: 24px; }
+  .lb-label {
+    margin: 0 0 8px;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .lb-state {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .lb-state.is-error { border-color: var(--rose, #e07a7a); color: var(--text); }
+  .lb-state.is-error p { margin: 0 0 4px; }
+  .lb-state.is-error small { color: var(--text-faint); font-size: 0.78rem; }
+  .lb-refresh-btn {
+    margin-top: 12px;
+    padding: 9px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--mint);
+    font: inherit;
+    cursor: pointer;
+  }
+  .lb-list { display: flex; flex-direction: column; gap: 8px; }
+  .lb-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .lb-row:nth-child(1) { border-color: var(--mint-dim); box-shadow: 0 0 24px -10px var(--mint-glow); }
+  .lb-rank {
+    width: 28px;
+    flex-shrink: 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    color: var(--text-muted);
+  }
+  .lb-row:nth-child(1) .lb-rank { color: var(--mint-strong); }
+  .lb-name {
+    flex: 1;
+    min-width: 0;
+    color: var(--text);
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lb-levels {
+    flex-shrink: 0;
+    font-family: var(--font-display);
+    color: var(--mint-strong);
+    font-size: 1rem;
+  }
+  .lb-meta {
+    margin-top: 12px;
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <button class="back-link" id="backBtn" type="button">&larr; Home</button>
+  <header class="app-header">
+    <h1 class="wordmark">Leaderboard</h1>
+    <p class="tagline">Top levelers in the guild — last 7 days</p>
+  </header>
+
+  <div class="lb-section">
+    <p class="lb-label">Top leveler (by levels gained, not exp)</p>
+    <div id="lbContent">
+      <div class="lb-state" id="lbLoading">Loading guild activity log…</div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+// Data source: guildstats.eu's own AJAX log endpoint for the "Above"
+// guild. This returns an HTML fragment (not JSON) -- the same fragment
+// the site injects into its own page -- containing BOTH a mobile
+// stacked-feed version (div.divide-y, one <div> per log entry) and a
+// desktop <table> version of the identical entries, plus a
+// <div id="guildHistoryMeta" data-next-start="N"> that tells the caller
+// what `start=` value to request for the next page. We parse only the
+// mobile version (simpler markup, no nested tooltip spans) to avoid
+// double-counting the same entries that also appear in the desktop
+// table in the same response.
+//
+// No official JSON API exists for this, confirmed by inspecting a
+// real sample of the endpoint's response (pasted by the user directly,
+// since this session's own network access can't reach guildstats.eu --
+// same sandbox network-allowlist restriction hit earlier for
+// tibia.fandom.com/tibia.com). This also means the live CORS behavior
+// of guildstats.eu (whether it allows a cross-origin fetch() from a
+// github.io page) is UNVERIFIED from this session -- it can only be
+// tested from the user's own browser once deployed. If fetch() below
+// fails with a generic network/CORS error, that's the first thing to
+// suspect; the fix would be routing through a public CORS-proxy
+// intermediary (e.g. corsproxy.io / allorigins.win), not yet added
+// since it's an extra third-party dependency that shouldn't be
+// introduced speculatively.
+var GUILD_LOG_BASE = 'https://guildstats.eu/include/guild/log_data.php';
+var GUILD_NAME = 'Above';
+var LOG_QUERY_PARAMS = 'fm=1&fd=0&fl=1'; // from the user-supplied sample URLs, unchanged
+var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
+var MAX_PAGES = 30; // safety cap -- normal guild activity needs far fewer pages to span a week
+
+var $ = function (id) { return document.getElementById(id); };
+var contentEl = $('lbContent');
+
+$('backBtn').addEventListener('click', function () { window.location.href = '../index.html'; });
+
+// Parses one log_data.php response fragment into a flat list of
+// { name, time, isLevelUp } entries (ignores anything that isn't a
+// level-up or a "left guild" row) plus the next pagination cursor.
+function parseLogFragment(html) {
+  var doc = new DOMParser().parseFromString(html, 'text/html');
+  var mobileContainer = doc.querySelector('div.divide-y');
+  var entries = [];
+  if (mobileContainer) {
+    var rows = mobileContainer.querySelectorAll(':scope > div');
+    rows.forEach(function (row) {
+      var icon = row.querySelector('i.fa-caret-up, i.fa-sign-out-alt');
+      var nameLink = row.querySelector('a[href^="character/"]');
+      var text = row.textContent || '';
+      var timeMatch = text.match(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/);
+      if (!icon || !nameLink || !timeMatch) return;
+      entries.push({
+        name: nameLink.textContent.trim(),
+        time: timeMatch[1],
+        isLevelUp: icon.classList.contains('fa-caret-up'),
+      });
+    });
+  }
+  var metaEl = doc.getElementById('guildHistoryMeta');
+  var nextStart = metaEl ? metaEl.getAttribute('data-next-start') : null;
+  return { entries: entries, nextStart: nextStart };
+}
+
+function toTimestamp(timeStr) {
+  // "YYYY-MM-DD HH:MM" -> treated as a plain local timestamp, same as
+  // the server renders it; no timezone conversion, since the log
+  // doesn't expose one.
+  return new Date(timeStr.replace(' ', 'T')).getTime();
+}
+
+// Fetches successive pages (start=0, then whatever data-next-start
+// says each time -- NOT just assumed multiples of 20, in case the
+// page size ever changes) until the oldest entry on a page is more
+// than 7 days old, or the log runs out, or MAX_PAGES is hit.
+async function fetchRecentLogEntries() {
+  var cutoff = Date.now() - SEVEN_DAYS_MS;
+  var all = [];
+  var start = 0;
+  for (var page = 1; page <= MAX_PAGES; page++) {
+    var url = GUILD_LOG_BASE + '?guild=' + encodeURIComponent(GUILD_NAME) +
+      '&page=' + page + '&' + LOG_QUERY_PARAMS + '&start=' + start;
+    var res = await fetch(url);
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching page ' + page);
+    var html = await res.text();
+    var parsed = parseLogFragment(html);
+    if (parsed.entries.length === 0) break; // ran out of log history
+    all = all.concat(parsed.entries);
+    var oldestOnPage = parsed.entries[parsed.entries.length - 1];
+    if (toTimestamp(oldestOnPage.time) < cutoff) break; // gone far enough back
+    if (!parsed.nextStart) break;
+    start = parseInt(parsed.nextStart, 10);
+  }
+  return all.filter(function (e) { return toTimestamp(e.time) >= cutoff; });
+}
+
+// Levels gained = count of level-up log entries per character in the
+// window. Tibia levels up one at a time no matter how much exp is
+// gained in a single kill/quest, and guildstats logs one "Level up!"
+// entry per level -- confirmed from the sample data, where a
+// character's consecutive level-up entries always increment the
+// shown level by exactly 1. So counting entries is equivalent to
+// summing level deltas, without needing to know each character's
+// level just before the 7-day window started.
+function buildLeaderboard(entries) {
+  var counts = {};
+  entries.forEach(function (e) {
+    if (!e.isLevelUp) return;
+    counts[e.name] = (counts[e.name] || 0) + 1;
+  });
+  return Object.keys(counts)
+    .map(function (name) { return { name: name, levels: counts[name] }; })
+    .sort(function (a, b) { return b.levels - a.levels || a.name.localeCompare(b.name); });
+}
+
+function renderError(err) {
+  contentEl.innerHTML =
+    '<div class="lb-state is-error">' +
+    '<p>Could not load the guild log.</p>' +
+    '<small>' + (err && err.message ? err.message : 'Unknown error') +
+    ' — if this is a network/CORS error, guildstats.eu may not allow this page to read its data directly.</small>' +
+    '<br><button class="lb-refresh-btn" type="button" id="lbRetryBtn">Try again</button>' +
+    '</div>';
+  $('lbRetryBtn').addEventListener('click', load);
+}
+
+function renderLeaderboard(board) {
+  if (board.length === 0) {
+    contentEl.innerHTML = '<div class="lb-state">No level-ups in the guild log in the last 7 days.</div>';
+    return;
+  }
+  var html = '<div class="lb-list">';
+  board.forEach(function (entry, i) {
+    html += '<div class="lb-row">' +
+      '<span class="lb-rank">' + (i + 1) + '</span>' +
+      '<span class="lb-name">' + entry.name + '</span>' +
+      '<span class="lb-levels">+' + entry.levels + '</span>' +
+      '</div>';
+  });
+  html += '</div><p class="lb-meta">Updated ' + new Date().toLocaleString() + '</p>';
+  contentEl.innerHTML = html;
+}
+
+async function load() {
+  contentEl.innerHTML = '<div class="lb-state" id="lbLoading">Loading guild activity log…</div>';
+  try {
+    var entries = await fetchRecentLogEntries();
+    renderLeaderboard(buildLeaderboard(entries));
+  } catch (err) {
+    renderError(err);
+  }
+}
+
+load();
+</script>
+</body>
+</html>
