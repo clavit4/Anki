@@ -361,6 +361,24 @@ The third and fourth pages are **not** third-party — built from scratch in thi
   different public CORS-proxy passthrough (e.g. `corsproxy.io`), not
   re-diagnosing CORS from scratch.
 
+  **Stuck-on-"Loading" fix**: the first CORS-proxy version got reported
+  as hanging forever on "Loading guild activity log…" (not erroring —
+  genuinely stuck, no spinner progress, no console feedback visible to
+  the user). Root cause: a free passthrough like allorigins.win can hang
+  a request indefinitely under load without ever resolving or rejecting
+  it, and plain `fetch()` has no built-in timeout — one stuck page
+  request anywhere in the pagination loop left the whole page frozen on
+  the loading state with no way out. Two fixes, both in the script:
+  `fetchWithTimeout()` wraps every page fetch in an `AbortController`
+  that aborts after `PAGE_FETCH_TIMEOUT_MS` (15s), turning a hang into a
+  catchable error instead of an infinite wait; and `renderProgress()`
+  updates the loading text live with the current page number and
+  running entry count, via an `onProgress` callback threaded through
+  `fetchRecentLogEntries()`, so a *genuinely* slow-but-working fetch
+  (an active guild needs more than a handful of 20-entry pages to cover
+  7 days, each one a real network round trip through the proxy) reads
+  as "working" instead of looking identical to "stuck."
+
   **Verified without network access**: the parsing/pagination/aggregation
   logic itself (`parseLogFragment`/`fetchRecentLogEntries`/
   `buildLeaderboard`) was checked by serving the repo locally and
