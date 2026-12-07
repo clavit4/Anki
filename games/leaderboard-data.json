@@ -1,14 +1,151 @@
 {
-  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "generatedAt": "2026-12-07T12:59:09.631Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
-    { "name": "Xuratis Thundershield", "levels": 4 },
-    { "name": "Juanimal", "levels": 2 },
-    { "name": "Juanny", "levels": 2 },
-    { "name": "Vizhen Imperator", "levels": 2 },
-    { "name": "Kurotsuki Neko", "levels": 1 },
-    { "name": "Queen of Yalahar", "levels": 1 },
-    { "name": "Soggy Hands", "levels": 1 }
+    {
+      "name": "Vizhen Imperator",
+      "levels": 25
+    },
+    {
+      "name": "Rabid Soul",
+      "levels": 19
+    },
+    {
+      "name": "Argon Astyn",
+      "levels": 17
+    },
+    {
+      "name": "Queen of Yalahar",
+      "levels": 16
+    },
+    {
+      "name": "Soul Draconis",
+      "levels": 16
+    },
+    {
+      "name": "Xuratis Thundershield",
+      "levels": 14
+    },
+    {
+      "name": "Soggy Hands",
+      "levels": 13
+    },
+    {
+      "name": "The Lemon",
+      "levels": 13
+    },
+    {
+      "name": "Juanimal",
+      "levels": 10
+    },
+    {
+      "name": "Juanny",
+      "levels": 10
+    },
+    {
+      "name": "Twiceapiece",
+      "levels": 10
+    },
+    {
+      "name": "Saige Willow",
+      "levels": 9
+    },
+    {
+      "name": "Beledril",
+      "levels": 8
+    },
+    {
+      "name": "Venom Hex",
+      "levels": 5
+    },
+    {
+      "name": "Queen Oreily",
+      "levels": 4
+    },
+    {
+      "name": "Kallikantzaros",
+      "levels": 3
+    },
+    {
+      "name": "Kevin Duude",
+      "levels": 3
+    },
+    {
+      "name": "Kurokai",
+      "levels": 3
+    },
+    {
+      "name": "Oilim Den Store",
+      "levels": 3
+    },
+    {
+      "name": "Powerhead",
+      "levels": 3
+    },
+    {
+      "name": "Vex Pendragon",
+      "levels": 3
+    },
+    {
+      "name": "Cococos",
+      "levels": 2
+    },
+    {
+      "name": "Five Strings",
+      "levels": 2
+    },
+    {
+      "name": "Ignatziel",
+      "levels": 2
+    },
+    {
+      "name": "New Roz",
+      "levels": 2
+    },
+    {
+      "name": "Sad",
+      "levels": 2
+    },
+    {
+      "name": "Saruinz",
+      "levels": 2
+    },
+    {
+      "name": "Bo band",
+      "levels": 1
+    },
+    {
+      "name": "Brage Hawk",
+      "levels": 1
+    },
+    {
+      "name": "Bright Hero",
+      "levels": 1
+    },
+    {
+      "name": "Darem Leywin",
+      "levels": 1
+    },
+    {
+      "name": "Get Shwifty",
+      "levels": 1
+    },
+    {
+      "name": "Kuroshikii",
+      "levels": 1
+    },
+    {
+      "name": "Kurotsuki Neko",
+      "levels": 1
+    },
+    {
+      "name": "Nekoyoru",
+      "levels": 1
+    },
+    {
+      "name": "Ortaaz",
+      "levels": 1
+    }
   ]
 }
