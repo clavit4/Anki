@@ -133,15 +133,39 @@ var MAX_PAGES = 30; // safety cap -- normal guild activity needs far fewer pages
 // send Access-Control-Allow-Origin, so a direct fetch() from this page
 // (on the clavit4.github.io origin) is blocked by the browser's own
 // CORS check before any response is even read. Routed through a public
-// CORS-proxy passthrough instead -- allorigins.win's /raw endpoint
-// fetches the target server-side and returns its body unmodified with
-// permissive CORS headers of its own. This is a real third-party
-// dependency (requests go through allorigins' servers, and its
-// uptime/rate-limits aren't under this repo's control) -- if it ever
-// stops working, swap PROXY_URL_FOR for a different passthrough
-// (e.g. corsproxy.io) rather than assuming guildstats.eu itself changed.
-function proxiedUrl(targetUrl) {
-  return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
+// CORS-proxy passthrough instead. A single free proxy (first
+// allorigins.win alone) turned out to be unreliable on its own --
+// reported "down"/erroring on a later real-device test -- so this now
+// tries a short list of independent passthroughs in order per page
+// request and only gives up once all of them fail, rather than betting
+// the whole feature on one third party's uptime. Each entry is a
+// function targetUrl -> proxied URL.
+var PROXIES = [
+  function (url) { return 'https://corsproxy.io/?url=' + encodeURIComponent(url); },
+  function (url) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url); },
+  function (url) { return 'https://thingproxy.freeboard.io/fetch/' + url; },
+];
+
+// Tries each proxy in turn (each with its own PAGE_FETCH_TIMEOUT_MS
+// timeout via fetchWithTimeout) and returns the first one that answers
+// with a non-trivial body. A proxy returning HTTP 200 with a blank/error
+// placeholder body is treated as a failure too (the `text.length < 20`
+// guard), not a successful empty page -- an actually-empty log page is
+// never this short once wrapped in the surrounding div/meta markup.
+async function fetchViaProxies(targetUrl) {
+  var lastErr = null;
+  for (var i = 0; i < PROXIES.length; i++) {
+    try {
+      var res = await fetchWithTimeout(PROXIES[i](targetUrl), PAGE_FETCH_TIMEOUT_MS);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      var text = await res.text();
+      if (!text || text.length < 20) throw new Error('empty/placeholder response');
+      return text;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw new Error('All CORS proxies failed' + (lastErr ? ' (last: ' + lastErr.message + ')' : ''));
 }
 
 var $ = function (id) { return document.getElementById(id); };
@@ -209,17 +233,12 @@ async function fetchRecentLogEntries(onProgress) {
     if (onProgress) onProgress(page, all.length);
     var targetUrl = GUILD_LOG_BASE + '?guild=' + encodeURIComponent(GUILD_NAME) +
       '&page=' + page + '&' + LOG_QUERY_PARAMS + '&start=' + start;
-    var res;
+    var html;
     try {
-      res = await fetchWithTimeout(proxiedUrl(targetUrl), PAGE_FETCH_TIMEOUT_MS);
+      html = await fetchViaProxies(targetUrl);
     } catch (err) {
-      if (err && err.name === 'AbortError') {
-        throw new Error('Timed out waiting for page ' + page + ' (proxy may be overloaded)');
-      }
-      throw err;
+      throw new Error('Failed fetching page ' + page + ': ' + (err && err.message ? err.message : err));
     }
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching page ' + page);
-    var html = await res.text();
     var parsed = parseLogFragment(html);
     if (parsed.entries.length === 0) break; // ran out of log history
     all = all.concat(parsed.entries);
@@ -255,7 +274,7 @@ function renderError(err) {
     '<div class="lb-state is-error">' +
     '<p>Could not load the guild log.</p>' +
     '<small>' + (err && err.message ? err.message : 'Unknown error') +
-    ' — the CORS-proxy relay (allorigins.win) may be down or rate-limited.</small>' +
+    ' — all the CORS-proxy relays tried may be down or rate-limited right now.</small>' +
     '<br><button class="lb-refresh-btn" type="button" id="lbRetryBtn">Try again</button>' +
     '</div>';
   $('lbRetryBtn').addEventListener('click', load);
