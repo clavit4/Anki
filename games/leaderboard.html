@@ -3,98 +3,156 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b0e0d">
+<meta name="theme-color" content="#1a120b">
 <title>Leaderboard</title>
-<link rel="stylesheet" href="../style.css?v=35">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
 <style>
-  .lb-section { margin-bottom: 24px; }
-  .lb-label {
-    margin: 0 0 8px;
-    font-size: 0.82rem;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+  /* Same Tibia theme/palette as games/tibia.html (Cinzel font, dark
+     leather background, gold/parchment accents, carved-panel cards) --
+     this page was reskinned to match it on request, deliberately
+     breaking from the site's own mint/charcoal style.css, same as
+     tibia.html and elisa.html already do for their own pages. */
+  :root { --bg:#1a120b; --panel:#2e2013; --edge:#7a5a2e; --gold:#e6c36a; --text:#efe2c6; --muted:#a89572; --silver:#c7cdd6; --bronze:#c98a4b; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #2c1d10, var(--bg) 60%);
+    color: var(--text);
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 8px 14px 40px;
   }
-  .lb-state {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    padding: 20px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-  .lb-state.is-error { border-color: var(--rose, #e07a7a); color: var(--text); }
-  .lb-state.is-error p { margin: 0 0 4px; }
-  .lb-state.is-error small { color: var(--text-faint); font-size: 0.78rem; }
-  .lb-refresh-btn {
-    margin-top: 12px;
-    padding: 9px 16px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    color: var(--mint);
+  main { width: min(100%, 480px); margin: 0 auto; }
+  .back-link {
+    display: inline-block;
+    background: none;
+    border: 0;
+    color: var(--muted);
     font: inherit;
+    font-size: 13px;
+    padding: 6px 0;
+    margin-bottom: 4px;
     cursor: pointer;
   }
-  .lb-list { display: flex; flex-direction: column; gap: 8px; }
+  .back-link:active { color: var(--gold); }
+  header { text-align: center; margin: 2px 0 18px; }
+  h1 {
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: 26px;
+    letter-spacing: .04em;
+    color: var(--gold);
+    margin: 0;
+  }
+  .tagline { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+  .lb-state {
+    background: linear-gradient(160deg, #36271a, var(--panel) 45%);
+    border: 2px solid var(--edge);
+    border-radius: 10px;
+    padding: 22px 16px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,224,170,.12), inset 0 -1px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.4);
+  }
+  .lb-state.is-error { border-color: #8a2a20; color: var(--text); }
+  .lb-state.is-error p { margin: 0 0 4px; color: var(--gold); font-weight: 600; }
+  .lb-state.is-error small { color: var(--muted); font-size: 12px; }
+  .lb-refresh-btn {
+    margin-top: 12px;
+    padding: 8px 16px;
+    font: inherit;
+    background: #3d2a18;
+    border: 1px solid var(--edge);
+    border-radius: 8px;
+    color: var(--gold);
+    cursor: pointer;
+  }
+  .lb-list { display: flex; flex-direction: column; gap: 7px; }
   .lb-row {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 12px 14px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
+    padding: 10px 12px;
+    background: linear-gradient(160deg, #36271a, var(--panel) 45%);
+    border: 2px solid var(--edge);
+    border-radius: 10px;
+    position: relative;
+    box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,224,170,.12), inset 0 -1px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.4);
   }
-  .lb-row:nth-child(1) { border-color: var(--mint-dim); box-shadow: 0 0 24px -10px var(--mint-glow); }
+  .lb-row::before {
+    content: "";
+    position: absolute;
+    inset: 3px;
+    border: 1px solid rgba(230,195,106,.22);
+    border-radius: 7px;
+    pointer-events: none;
+  }
+  /* Top 3 get a medal-colored rank badge instead of a plain number --
+     gold/silver/bronze, matching this page's own palette tokens -- and
+     a brighter border so the podium stands out at a glance. */
+  .lb-row.rank-1 { border-color: var(--gold); box-shadow: inset 0 0 0 1px #000, inset 0 1px 0 rgba(255,224,170,.12), inset 0 -1px 0 rgba(0,0,0,.35), 0 4px 14px rgba(0,0,0,.4), 0 0 18px -4px rgba(230,195,106,.5); }
+  .lb-row.rank-2 { border-color: var(--silver); }
+  .lb-row.rank-3 { border-color: var(--bronze); }
   .lb-rank {
-    width: 28px;
+    width: 26px;
+    height: 26px;
     flex-shrink: 0;
-    text-align: center;
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted);
+    background: #1c130b;
+    border: 1px solid var(--edge);
   }
-  .lb-row:nth-child(1) .lb-rank { color: var(--mint-strong); }
+  .lb-row.rank-1 .lb-rank { color: #1a120b; background: var(--gold); border-color: var(--gold); }
+  .lb-row.rank-2 .lb-rank { color: #1a120b; background: var(--silver); border-color: var(--silver); }
+  .lb-row.rank-3 .lb-rank { color: #1a120b; background: var(--bronze); border-color: var(--bronze); }
   .lb-name {
     flex: 1;
     min-width: 0;
     color: var(--text);
-    font-size: 0.95rem;
+    font-size: 15px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .lb-levels {
     flex-shrink: 0;
-    font-family: var(--font-display);
-    color: var(--mint-strong);
-    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-weight: 700;
+    color: var(--gold);
+    font-size: 15px;
   }
+  .lb-levels svg { flex-shrink: 0; }
   .lb-meta {
-    margin-top: 12px;
+    margin-top: 14px;
     text-align: center;
-    color: var(--text-faint);
-    font-size: 0.78rem;
+    color: var(--muted);
+    font-size: 11px;
   }
 </style>
 </head>
 <body>
-<div class="app">
+<main>
   <button class="back-link" id="backBtn" type="button">&larr; Home</button>
-  <header class="app-header">
-    <h1 class="wordmark">Leaderboard</h1>
+  <header>
+    <h1>Leaderboard</h1>
     <p class="tagline">Top levelers in the guild — last 7 days</p>
   </header>
 
-  <div class="lb-section">
-    <p class="lb-label">Top leveler (by levels gained, not exp)</p>
-    <div id="lbContent">
-      <div class="lb-state" id="lbLoading">Loading…</div>
-    </div>
+  <div id="lbContent">
+    <div class="lb-state" id="lbLoading">Loading…</div>
   </div>
-</div>
+</main>
 
 <script>
 'use strict';
@@ -117,6 +175,12 @@
 // not live on every page load -- shown via the "Updated" timestamp
 // below, which is JSON's own generatedAt, not the viewer's local clock.
 var DATA_URL = 'leaderboard-data.json';
+
+// A small level-up chevron (same flat/gold-outlined visual language as
+// games/tibia.html's own icon set) shown next to each level count,
+// instead of a bare "+N" -- purely decorative, reinforces "levels
+// gained" at a glance.
+var LEVEL_UP_ICON = '<svg width="13" height="13" viewBox="0 0 24 24"><path d="M12 5l9 9h-6v6H9v-6H3z" fill="currentColor"/></svg>';
 
 var $ = function (id) { return document.getElementById(id); };
 var contentEl = $('lbContent');
@@ -142,10 +206,11 @@ function renderLeaderboard(data) {
   }
   var html = '<div class="lb-list">';
   board.forEach(function (entry, i) {
-    html += '<div class="lb-row">' +
-      '<span class="lb-rank">' + (i + 1) + '</span>' +
+    var rank = i + 1;
+    html += '<div class="lb-row' + (rank <= 3 ? ' rank-' + rank : '') + '">' +
+      '<span class="lb-rank">' + rank + '</span>' +
       '<span class="lb-name">' + entry.name + '</span>' +
-      '<span class="lb-levels">+' + entry.levels + '</span>' +
+      '<span class="lb-levels">' + LEVEL_UP_ICON + entry.levels + '</span>' +
       '</div>';
   });
   var updated = data.generatedAt ? new Date(data.generatedAt).toLocaleString() : 'unknown';
