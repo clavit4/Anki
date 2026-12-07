@@ -352,18 +352,27 @@ The third and fourth pages are **not** third-party — built from scratch in thi
   time; the user's real-device test was the only way to find out). First
   fix routed every request through a single proxy
   (`api.allorigins.win/raw?url=<encoded>`) — that alone wasn't durable
-  enough: a later real-device test reported it "down" outright. Now
-  `fetchViaProxies()` tries a short ordered list (`PROXIES` in the
-  script: `corsproxy.io`, then `allorigins.win`, then
-  `thingproxy.freeboard.io`) per page request, moving to the next one on
-  any failure (bad HTTP status, thrown error, or a suspiciously short
-  body treated as a placeholder/error page rather than real content —
-  the `text.length < 20` guard) and only giving up once every proxy in
-  the list has failed. All of these are real third-party dependencies
-  outside this repo's control — if the leaderboard errors again, check
-  whether all three proxies are simultaneously down/rate-limited (rare)
-  before assuming guildstats.eu itself changed; the fix is adding another
-  passthrough to `PROXIES`, not re-diagnosing CORS from scratch.
+  enough: a later real-device test reported it "down" outright. Added a
+  short list (`PROXIES`: `corsproxy.io`, `allorigins.win`,
+  `thingproxy.freeboard.io`) tried **sequentially** at first — that
+  version was reported as painfully slow ("like stuck sending 2 urls,
+  one raw and one not raw") because `corsproxy.io` turned out to be
+  effectively dead, and a sequential fallback burns its *entire*
+  `PAGE_FETCH_TIMEOUT_MS` (15s) waiting on a dead proxy before moving to
+  the next one — per page, for every page. `fetchViaProxies()` now
+  fires all `PROXIES` **at once** with `Promise.any()`
+  (`tryOneProxy()` per candidate) and takes whichever answers first, so
+  a dead/hanging proxy no longer taxes the wait at all — confirmed with
+  a Playwright test simulating `corsproxy.io` hanging forever and
+  `thingproxy` erroring: the leaderboard still rendered correctly in
+  ~2.4s via the one proxy (`allorigins.win`) that actually responded.
+  All of these remain real third-party dependencies outside this repo's
+  control — if the leaderboard errors again (not just slow), check
+  whether every proxy in `PROXIES` is simultaneously down (rare) before
+  assuming guildstats.eu itself changed; the fix is adding another
+  passthrough function to the array, not re-diagnosing CORS from
+  scratch, and not reverting to sequential trying (that's the bug this
+  fixed).
 
   **Stuck-on-"Loading" fix**: the first CORS-proxy version got reported
   as hanging forever on "Loading guild activity log…" (not erroring —
