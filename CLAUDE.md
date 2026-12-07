@@ -13,17 +13,18 @@ stays that way even under GitHub Pages' default Jekyll behavior.
 
 ## Site structure at a glance (read this first)
 
-As of Nov 2026 this is **not just the Anki app** — `index.html` is a tiny
-4-button hub (`clavit4.github.io/Anki/`), and each button is a full page
-navigation to one of four independent pages: `anki.html` (the flashcard SPA
+As of Dec 2026 this is **not just the Anki app** — `index.html` is a tiny
+5-button hub (`clavit4.github.io/Anki/`), and each button is a full page
+navigation to one of five independent pages: `anki.html` (the flashcard SPA
 — everything below this section describes *that* app specifically, and
 "the app" throughout this file means `anki.html` unless said otherwise),
-`games/elisa.html`, `games/tibia.html`, `games/mana-regen.html`. None of
-these four pages share any JS state with each other or with the hub — each
-is its own fully independent HTML document; the hub is just four buttons
-doing `window.location.href`. See "Standalone game pages (games/)" below
-for how the three non-Anki pages differ from each other (two are
-unmodified third-party files, one was built in-repo).
+`games/elisa.html`, `games/tibia.html`, `games/mana-regen.html`,
+`games/leaderboard.html`. None of these five pages share any JS state with
+each other or with the hub — each is its own fully independent HTML
+document; the hub is just five buttons doing `window.location.href`. See
+"Standalone game pages (games/)" below for how the four non-Anki pages
+differ from each other (two are unmodified third-party files, two were
+built in-repo).
 
 ## What this project is
 
@@ -90,12 +91,13 @@ Consequences that matter for future edits:
 
 Until Nov 2026, `index.html` *was* the Anki SPA, and ELISA/Tibia buttons
 lived on its deck-select screen. That got restructured once a 4th page
-(Mana Regen) was coming: `index.html` is now a tiny hub — literally just 4
-buttons (`#hubAnkiBtn`/`#hubElisaBtn`/`#hubTibiaBtn`/`#hubManaBtn`), each a
-plain `window.location.href` to its own page, nothing else on the screen
-(no heatmap, no upload button — those stayed on `anki.html`). The hub has
-its own small inline `<script>` (not part of the 14-file app) and links
-the shared `style.css`, reusing `.app`/`.app-header`/`.wordmark`/
+(Mana Regen) was coming: `index.html` is now a tiny hub — literally just
+buttons (`#hubAnkiBtn`/`#hubElisaBtn`/`#hubTibiaBtn`/`#hubManaBtn`/
+`#hubLeaderboardBtn`, the last added Dec 2026 for `games/leaderboard.html`),
+each a plain `window.location.href` to its own page, nothing else on the
+screen (no heatmap, no upload button — those stayed on `anki.html`). The
+hub has its own small inline `<script>` (not part of the 14-file app) and
+links the shared `style.css`, reusing `.app`/`.app-header`/`.wordmark`/
 `.deck-upload-btn` purely for visual consistency with `anki.html` — it has
 no other dependency on the app's JS. The old root screen's heatmap-stays-
 last constraint doesn't apply here since the hub has nothing but buttons.
@@ -216,7 +218,7 @@ handed over, re-verify it's still side-effect-free (no
 overwriting/adding, since it's third-party content accepted on trust, not
 authored or reviewed line-by-line here.
 
-The third page is **not** third-party — built from scratch in this repo:
+The third and fourth pages are **not** third-party — built from scratch in this repo:
 
 - `games/mana-regen.html` — a Tibia passive-mana-regeneration calculator
   (explicitly *not* potions/runes/consumables, just regen-over-time).
@@ -281,6 +283,94 @@ The third page is **not** third-party — built from scratch in this repo:
   rate doesn't. If the user ever reports the in-game number disagrees
   with this calculator, that discrepancy is the first thing to
   re-check before assuming a game-patch change.
+
+- `games/leaderboard.html` — ranks guild members ("Above", a Tibia guild)
+  by **levels gained in the last 7 days**, explicitly by level count, not
+  by experience gained (the user was specific about this: "make it by
+  lvl not exp"). Also built from scratch, also links the shared
+  `style.css?v=N` + its own small inline `<style>` block, same pattern
+  as `mana-regen.html`.
+
+  **Data source**: `https://guildstats.eu/include/guild/log_data.php?guild=Above&page=N&fm=1&fd=0&fl=1&start=M`
+  — a third-party guild-activity-log AJAX endpoint, no official JSON
+  API. This session's own network access could not reach `guildstats.eu`
+  at all (DNS failure through the proxy — same sandbox network-allowlist
+  block hit earlier for `tibia.fandom.com`/`tibia.com` building
+  mana-regen.html), so the endpoint's real response was never fetched by
+  Claude directly — the user opened the URL themselves and pasted a real
+  sample of its output into chat. That sample is the **only** basis for
+  the parser below; re-verify against it (or a fresh sample) before
+  changing the parsing logic.
+
+  The endpoint returns an HTML fragment (not JSON) — the exact fragment
+  the site's own front-end injects into itself. It contains the *same*
+  log entries twice, once as a mobile stacked-feed (`div.divide-y`,
+  direct child `<div>` per entry: an icon, a `character/<name>` link, a
+  `lvl N` span, a `YYYY-MM-DD HH:MM` timestamp) and once as a desktop
+  `<table>`. `parseLogFragment()` in the script deliberately reads
+  **only** the `div.divide-y` version — reading both would double-count
+  every entry. A trailing `<div id="guildHistoryMeta"
+  data-next-start="N">` gives the `start=` value for the next page; the
+  code uses this value directly rather than assuming a fixed page size,
+  since the user's own sample URLs (`start=0`, then `start=20`) matching
+  it was itself the only confirmation of the page size, not a guarantee
+  it never changes.
+
+  **Pagination** (`fetchRecentLogEntries()`): starts at `page=1&start=0`
+  and keeps requesting the next page (per `data-next-start`) until
+  either a page's oldest entry is more than 7 days old, a page comes
+  back with zero entries (log exhausted), or `MAX_PAGES` (30, a safety
+  cap) is hit — matching the user's own "etc hasta que sea mas de una
+  semana." Entries are then filtered to exactly the trailing-7-days
+  window before being handed to the aggregator, since a single page can
+  straddle the cutoff.
+
+  **"Levels gained" calculation**: counts level-up log entries
+  (`fa-caret-up` icon; a `fa-sign-out-alt` icon means the character left
+  the guild and is excluded) per character name within the window — this
+  is *not* computed as `(highest level seen) - (lowest level seen)`.
+  Judgment call, made from the pasted sample: Tibia always levels up one
+  level at a time no matter how much exp is gained in a single kill
+  (there's no "skip" from one level straight to +3), and the sample
+  confirms this — every character's consecutive level-up entries
+  increment the shown level by exactly 1 (e.g. Xuratis Thundershield:
+  214 → 215 → 216 → 217 across four separate entries). So one log entry
+  always means exactly one level gained, and counting entries doesn't
+  need to know a character's level just before the window started
+  (which would require fetching further back than 7 days to establish).
+  If a future sample ever shows an entry incrementing by more than 1,
+  this assumption is wrong and needs revisiting.
+
+  Ranking: sorted by levels gained descending, tied characters broken
+  alphabetically by name (arbitrary but deterministic — the user didn't
+  specify a tiebreaker).
+
+  **Unverified: live CORS behavior.** Even once the parser is correct,
+  the *deployed* page's own `fetch()` call runs in the user's browser on
+  the `clavit4.github.io` origin, cross-origin from `guildstats.eu` —
+  something this sandboxed session cannot test either way (same network
+  block that stopped fetching the data in the first place; a
+  Playwright-in-sandbox check would hit the identical wall, not a real
+  CORS check). If `guildstats.eu` doesn't send
+  `Access-Control-Allow-Origin` for arbitrary origins (plausible, since
+  this endpoint looks built only for the site's own same-origin use),
+  the live fetch will fail in the user's real browser with a generic
+  network error, caught by the page's own error state (`renderError()`,
+  with a "Try again" button) but not fixable from this repo alone. The
+  deliberately-not-yet-added fallback, if the user reports this
+  happening: route the request through a public CORS-proxy intermediary
+  (e.g. `corsproxy.io`, `allorigins.win`) by prefixing `GUILD_LOG_BASE`.
+  Not added speculatively since it's an extra third-party dependency the
+  live failure hasn't yet confirmed is actually needed.
+
+  **Verified without network access**: the parsing/pagination/aggregation
+  logic itself (`parseLogFragment`/`fetchRecentLogEntries`/
+  `buildLeaderboard`) was checked by serving the repo locally and
+  stubbing `fetch()` (via Playwright's `page.route()`) to return the
+  user's exact pasted sample for page 1 and an empty fragment for page
+  2 — confirming the rendered leaderboard order/counts match a by-hand
+  tally of that sample. This is a logic test against known input, not a
+  test of the real live endpoint or its CORS headers.
 
 ## File-by-file map
 
