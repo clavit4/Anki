@@ -146,26 +146,35 @@ var PROXIES = [
   function (url) { return 'https://thingproxy.freeboard.io/fetch/' + url; },
 ];
 
-// Tries each proxy in turn (each with its own PAGE_FETCH_TIMEOUT_MS
-// timeout via fetchWithTimeout) and returns the first one that answers
-// with a non-trivial body. A proxy returning HTTP 200 with a blank/error
-// placeholder body is treated as a failure too (the `text.length < 20`
-// guard), not a successful empty page -- an actually-empty log page is
-// never this short once wrapped in the surrounding div/meta markup.
-async function fetchViaProxies(targetUrl) {
-  var lastErr = null;
-  for (var i = 0; i < PROXIES.length; i++) {
-    try {
-      var res = await fetchWithTimeout(PROXIES[i](targetUrl), PAGE_FETCH_TIMEOUT_MS);
+// Fires all proxies for this page AT ONCE (Promise.any) instead of
+// trying them one at a time -- trying them sequentially meant a dead
+// proxy (observed: corsproxy.io just hanging/erroring) burned its full
+// PAGE_FETCH_TIMEOUT_MS before falling through to the next one, so the
+// page could spend 15s+ per proxy per page doing nothing. Racing them
+// means the wait per page is bounded by whichever proxy answers first,
+// not by the sum of all the dead ones. A proxy returning HTTP 200 with
+// a blank/error placeholder body still counts as a loss (the
+// `text.length < 20` guard) -- an actually-empty log page is never this
+// short once wrapped in the surrounding div/meta markup.
+function tryOneProxy(makeUrl, targetUrl) {
+  return fetchWithTimeout(makeUrl(targetUrl), PAGE_FETCH_TIMEOUT_MS)
+    .then(function (res) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      var text = await res.text();
+      return res.text();
+    })
+    .then(function (text) {
       if (!text || text.length < 20) throw new Error('empty/placeholder response');
       return text;
-    } catch (err) {
-      lastErr = err;
-    }
+    });
+}
+
+async function fetchViaProxies(targetUrl) {
+  try {
+    return await Promise.any(PROXIES.map(function (makeUrl) { return tryOneProxy(makeUrl, targetUrl); }));
+  } catch (aggErr) {
+    var msgs = (aggErr.errors || []).map(function (e) { return e && e.message; }).join('; ');
+    throw new Error('All CORS proxies failed (' + msgs + ')');
   }
-  throw new Error('All CORS proxies failed' + (lastErr ? ' (last: ' + lastErr.message + ')' : ''));
 }
 
 var $ = function (id) { return document.getElementById(id); };
