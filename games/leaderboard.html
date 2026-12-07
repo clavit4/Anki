@@ -91,7 +91,7 @@
   <div class="lb-section">
     <p class="lb-label">Top leveler (by levels gained, not exp)</p>
     <div id="lbContent">
-      <div class="lb-state" id="lbLoading">Loading guild activity log…</div>
+      <div class="lb-state" id="lbLoading">Loading…</div>
     </div>
   </div>
 </div>
@@ -99,197 +99,43 @@
 <script>
 'use strict';
 
-// Data source: guildstats.eu's own AJAX log endpoint for the "Above"
-// guild. This returns an HTML fragment (not JSON) -- the same fragment
-// the site injects into its own page -- containing BOTH a mobile
-// stacked-feed version (div.divide-y, one <div> per log entry) and a
-// desktop <table> version of the identical entries, plus a
-// <div id="guildHistoryMeta" data-next-start="N"> that tells the caller
-// what `start=` value to request for the next page. We parse only the
-// mobile version (simpler markup, no nested tooltip spans) to avoid
-// double-counting the same entries that also appear in the desktop
-// table in the same response.
+// Reads games/leaderboard-data.json -- a plain static file, same origin
+// as this page (clavit4.github.io), committed to the repo by a
+// scheduled GitHub Action (.github/workflows/update-leaderboard.yml,
+// running scripts/update-leaderboard-data.js). That script fetches
+// guildstats.eu's guild activity log SERVER-SIDE (a GitHub Actions
+// runner isn't a browser, so it's never subject to CORS) and writes
+// this JSON with the leaderboard already computed.
 //
-// No official JSON API exists for this, confirmed by inspecting a
-// real sample of the endpoint's response (pasted by the user directly,
-// since this session's own network access can't reach guildstats.eu --
-// same sandbox network-allowlist restriction hit earlier for
-// tibia.fandom.com/tibia.com). This also means the live CORS behavior
-// of guildstats.eu (whether it allows a cross-origin fetch() from a
-// github.io page) is UNVERIFIED from this session -- it can only be
-// tested from the user's own browser once deployed. If fetch() below
-// fails with a generic network/CORS error, that's the first thing to
-// suspect; the fix would be routing through a public CORS-proxy
-// intermediary (e.g. corsproxy.io / allorigins.win), not yet added
-// since it's an extra third-party dependency that shouldn't be
-// introduced speculatively.
-var GUILD_LOG_BASE = 'https://guildstats.eu/include/guild/log_data.php';
-var GUILD_NAME = 'Above';
-var LOG_QUERY_PARAMS = 'fm=1&fd=0&fl=1'; // from the user-supplied sample URLs, unchanged
-var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
-var MAX_PAGES = 30; // safety cap -- normal guild activity needs far fewer pages to span a week
-
-// Confirmed live (user tested on their phone): guildstats.eu does not
-// send Access-Control-Allow-Origin, so a direct fetch() from this page
-// (on the clavit4.github.io origin) is blocked by the browser's own
-// CORS check before any response is even read. Routed through a public
-// CORS-proxy passthrough instead. A single free proxy (first
-// allorigins.win alone) turned out to be unreliable on its own --
-// reported "down"/erroring on a later real-device test -- so this now
-// tries a short list of independent passthroughs in order per page
-// request and only gives up once all of them fail, rather than betting
-// the whole feature on one third party's uptime. Each entry is a
-// function targetUrl -> proxied URL.
-var PROXIES = [
-  function (url) { return 'https://corsproxy.io/?url=' + encodeURIComponent(url); },
-  function (url) { return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url); },
-  function (url) { return 'https://thingproxy.freeboard.io/fetch/' + url; },
-];
-
-// Fires all proxies for this page AT ONCE (Promise.any) instead of
-// trying them one at a time -- trying them sequentially meant a dead
-// proxy (observed: corsproxy.io just hanging/erroring) burned its full
-// PAGE_FETCH_TIMEOUT_MS before falling through to the next one, so the
-// page could spend 15s+ per proxy per page doing nothing. Racing them
-// means the wait per page is bounded by whichever proxy answers first,
-// not by the sum of all the dead ones. A proxy returning HTTP 200 with
-// a blank/error placeholder body still counts as a loss (the
-// `text.length < 20` guard) -- an actually-empty log page is never this
-// short once wrapped in the surrounding div/meta markup.
-function tryOneProxy(makeUrl, targetUrl) {
-  return fetchWithTimeout(makeUrl(targetUrl), PAGE_FETCH_TIMEOUT_MS)
-    .then(function (res) {
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      return res.text();
-    })
-    .then(function (text) {
-      if (!text || text.length < 20) throw new Error('empty/placeholder response');
-      return text;
-    });
-}
-
-async function fetchViaProxies(targetUrl) {
-  try {
-    return await Promise.any(PROXIES.map(function (makeUrl) { return tryOneProxy(makeUrl, targetUrl); }));
-  } catch (aggErr) {
-    var msgs = (aggErr.errors || []).map(function (e) { return e && e.message; }).join('; ');
-    throw new Error('All CORS proxies failed (' + msgs + ')');
-  }
-}
+// This deliberately replaced an earlier client-side approach that
+// fetched guildstats.eu directly from this page via public CORS-proxy
+// passthroughs (corsproxy.io/allorigins.win/thingproxy) -- that worked
+// but depended on free third-party relays the user didn't want to rely
+// on ("no uses un proxy raro"). Reading a same-origin static file has
+// no CORS question to begin with. The tradeoff: the leaderboard now
+// only updates whenever the Action last ran (every hour, per its cron),
+// not live on every page load -- shown via the "Updated" timestamp
+// below, which is JSON's own generatedAt, not the viewer's local clock.
+var DATA_URL = 'leaderboard-data.json';
 
 var $ = function (id) { return document.getElementById(id); };
 var contentEl = $('lbContent');
 
 $('backBtn').addEventListener('click', function () { window.location.href = '../index.html'; });
 
-// Parses one log_data.php response fragment into a flat list of
-// { name, time, isLevelUp } entries (ignores anything that isn't a
-// level-up or a "left guild" row) plus the next pagination cursor.
-function parseLogFragment(html) {
-  var doc = new DOMParser().parseFromString(html, 'text/html');
-  var mobileContainer = doc.querySelector('div.divide-y');
-  var entries = [];
-  if (mobileContainer) {
-    var rows = mobileContainer.querySelectorAll(':scope > div');
-    rows.forEach(function (row) {
-      var icon = row.querySelector('i.fa-caret-up, i.fa-sign-out-alt');
-      var nameLink = row.querySelector('a[href^="character/"]');
-      var text = row.textContent || '';
-      var timeMatch = text.match(/(\d{4}-\d{2}-\d{2} \d{2}:\d{2})/);
-      if (!icon || !nameLink || !timeMatch) return;
-      entries.push({
-        name: nameLink.textContent.trim(),
-        time: timeMatch[1],
-        isLevelUp: icon.classList.contains('fa-caret-up'),
-      });
-    });
-  }
-  var metaEl = doc.getElementById('guildHistoryMeta');
-  var nextStart = metaEl ? metaEl.getAttribute('data-next-start') : null;
-  return { entries: entries, nextStart: nextStart };
-}
-
-function toTimestamp(timeStr) {
-  // "YYYY-MM-DD HH:MM" -> treated as a plain local timestamp, same as
-  // the server renders it; no timezone conversion, since the log
-  // doesn't expose one.
-  return new Date(timeStr.replace(' ', 'T')).getTime();
-}
-
-var PAGE_FETCH_TIMEOUT_MS = 15000; // see fetchWithTimeout -- a hung proxy request must not spin the loading state forever
-
-// allorigins.win (and most free CORS-proxy passthroughs) can hang on a
-// request indefinitely under load without ever resolving or rejecting --
-// a plain fetch() has no built-in timeout, so a single stuck request
-// would otherwise leave the page stuck on "Loading…" with no error and
-// no way out. AbortController forces it to fail after
-// PAGE_FETCH_TIMEOUT_MS instead.
-function fetchWithTimeout(url, timeoutMs) {
-  var controller = new AbortController();
-  var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
-  return fetch(url, { signal: controller.signal }).finally(function () { clearTimeout(timer); });
-}
-
-// Fetches successive pages (start=0, then whatever data-next-start
-// says each time -- NOT just assumed multiples of 20, in case the
-// page size ever changes) until the oldest entry on a page is more
-// than 7 days old, or the log runs out, or MAX_PAGES is hit.
-async function fetchRecentLogEntries(onProgress) {
-  var cutoff = Date.now() - SEVEN_DAYS_MS;
-  var all = [];
-  var start = 0;
-  for (var page = 1; page <= MAX_PAGES; page++) {
-    if (onProgress) onProgress(page, all.length);
-    var targetUrl = GUILD_LOG_BASE + '?guild=' + encodeURIComponent(GUILD_NAME) +
-      '&page=' + page + '&' + LOG_QUERY_PARAMS + '&start=' + start;
-    var html;
-    try {
-      html = await fetchViaProxies(targetUrl);
-    } catch (err) {
-      throw new Error('Failed fetching page ' + page + ': ' + (err && err.message ? err.message : err));
-    }
-    var parsed = parseLogFragment(html);
-    if (parsed.entries.length === 0) break; // ran out of log history
-    all = all.concat(parsed.entries);
-    var oldestOnPage = parsed.entries[parsed.entries.length - 1];
-    if (toTimestamp(oldestOnPage.time) < cutoff) break; // gone far enough back
-    if (!parsed.nextStart) break;
-    start = parseInt(parsed.nextStart, 10);
-  }
-  return all.filter(function (e) { return toTimestamp(e.time) >= cutoff; });
-}
-
-// Levels gained = count of level-up log entries per character in the
-// window. Tibia levels up one at a time no matter how much exp is
-// gained in a single kill/quest, and guildstats logs one "Level up!"
-// entry per level -- confirmed from the sample data, where a
-// character's consecutive level-up entries always increment the
-// shown level by exactly 1. So counting entries is equivalent to
-// summing level deltas, without needing to know each character's
-// level just before the 7-day window started.
-function buildLeaderboard(entries) {
-  var counts = {};
-  entries.forEach(function (e) {
-    if (!e.isLevelUp) return;
-    counts[e.name] = (counts[e.name] || 0) + 1;
-  });
-  return Object.keys(counts)
-    .map(function (name) { return { name: name, levels: counts[name] }; })
-    .sort(function (a, b) { return b.levels - a.levels || a.name.localeCompare(b.name); });
-}
-
 function renderError(err) {
   contentEl.innerHTML =
     '<div class="lb-state is-error">' +
-    '<p>Could not load the guild log.</p>' +
+    '<p>Could not load leaderboard data.</p>' +
     '<small>' + (err && err.message ? err.message : 'Unknown error') +
-    ' — all the CORS-proxy relays tried may be down or rate-limited right now.</small>' +
+    ' — the scheduled GitHub Action that generates leaderboard-data.json may not have run yet.</small>' +
     '<br><button class="lb-refresh-btn" type="button" id="lbRetryBtn">Try again</button>' +
     '</div>';
   $('lbRetryBtn').addEventListener('click', load);
 }
 
-function renderLeaderboard(board) {
+function renderLeaderboard(data) {
+  var board = data.leaderboard || [];
   if (board.length === 0) {
     contentEl.innerHTML = '<div class="lb-state">No level-ups in the guild log in the last 7 days.</div>';
     return;
@@ -302,20 +148,21 @@ function renderLeaderboard(board) {
       '<span class="lb-levels">+' + entry.levels + '</span>' +
       '</div>';
   });
-  html += '</div><p class="lb-meta">Updated ' + new Date().toLocaleString() + '</p>';
+  var updated = data.generatedAt ? new Date(data.generatedAt).toLocaleString() : 'unknown';
+  html += '</div><p class="lb-meta">Updated ' + updated + '</p>';
   contentEl.innerHTML = html;
 }
 
-function renderProgress(page, entriesSoFar) {
-  var el = $('lbLoading');
-  if (el) el.textContent = 'Loading guild activity log… (page ' + page + ', ' + entriesSoFar + ' entries so far)';
-}
-
 async function load() {
-  contentEl.innerHTML = '<div class="lb-state" id="lbLoading">Loading guild activity log…</div>';
+  contentEl.innerHTML = '<div class="lb-state" id="lbLoading">Loading…</div>';
   try {
-    var entries = await fetchRecentLogEntries(renderProgress);
-    renderLeaderboard(buildLeaderboard(entries));
+    // Cache-busted so a browser/CDN cache of the JSON doesn't hide a
+    // newer commit from the hourly Action -- this file changes often
+    // and isn't meant to be long-cached like style.css/js/* are.
+    var res = await fetch(DATA_URL + '?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    var data = await res.json();
+    renderLeaderboard(data);
   } catch (err) {
     renderError(err);
   }

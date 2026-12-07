@@ -1,0 +1,14 @@
+{
+  "generatedAt": "2026-12-07T00:00:00.000Z",
+  "guild": "Above",
+  "windowDays": 7,
+  "leaderboard": [
+    { "name": "Xuratis Thundershield", "levels": 4 },
+    { "name": "Juanimal", "levels": 2 },
+    { "name": "Juanny", "levels": 2 },
+    { "name": "Vizhen Imperator", "levels": 2 },
+    { "name": "Kurotsuki Neko", "levels": 1 },
+    { "name": "Queen of Yalahar", "levels": 1 },
+    { "name": "Soggy Hands", "levels": 1 }
+  ]
+}
