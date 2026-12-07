@@ -183,18 +183,41 @@ function toTimestamp(timeStr) {
   return new Date(timeStr.replace(' ', 'T')).getTime();
 }
 
+var PAGE_FETCH_TIMEOUT_MS = 15000; // see fetchWithTimeout -- a hung proxy request must not spin the loading state forever
+
+// allorigins.win (and most free CORS-proxy passthroughs) can hang on a
+// request indefinitely under load without ever resolving or rejecting --
+// a plain fetch() has no built-in timeout, so a single stuck request
+// would otherwise leave the page stuck on "Loading…" with no error and
+// no way out. AbortController forces it to fail after
+// PAGE_FETCH_TIMEOUT_MS instead.
+function fetchWithTimeout(url, timeoutMs) {
+  var controller = new AbortController();
+  var timer = setTimeout(function () { controller.abort(); }, timeoutMs);
+  return fetch(url, { signal: controller.signal }).finally(function () { clearTimeout(timer); });
+}
+
 // Fetches successive pages (start=0, then whatever data-next-start
 // says each time -- NOT just assumed multiples of 20, in case the
 // page size ever changes) until the oldest entry on a page is more
 // than 7 days old, or the log runs out, or MAX_PAGES is hit.
-async function fetchRecentLogEntries() {
+async function fetchRecentLogEntries(onProgress) {
   var cutoff = Date.now() - SEVEN_DAYS_MS;
   var all = [];
   var start = 0;
   for (var page = 1; page <= MAX_PAGES; page++) {
+    if (onProgress) onProgress(page, all.length);
     var targetUrl = GUILD_LOG_BASE + '?guild=' + encodeURIComponent(GUILD_NAME) +
       '&page=' + page + '&' + LOG_QUERY_PARAMS + '&start=' + start;
-    var res = await fetch(proxiedUrl(targetUrl));
+    var res;
+    try {
+      res = await fetchWithTimeout(proxiedUrl(targetUrl), PAGE_FETCH_TIMEOUT_MS);
+    } catch (err) {
+      if (err && err.name === 'AbortError') {
+        throw new Error('Timed out waiting for page ' + page + ' (proxy may be overloaded)');
+      }
+      throw err;
+    }
     if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching page ' + page);
     var html = await res.text();
     var parsed = parseLogFragment(html);
@@ -255,10 +278,15 @@ function renderLeaderboard(board) {
   contentEl.innerHTML = html;
 }
 
+function renderProgress(page, entriesSoFar) {
+  var el = $('lbLoading');
+  if (el) el.textContent = 'Loading guild activity log… (page ' + page + ', ' + entriesSoFar + ' entries so far)';
+}
+
 async function load() {
   contentEl.innerHTML = '<div class="lb-state" id="lbLoading">Loading guild activity log…</div>';
   try {
-    var entries = await fetchRecentLogEntries();
+    var entries = await fetchRecentLogEntries(renderProgress);
     renderLeaderboard(buildLeaderboard(entries));
   } catch (err) {
     renderError(err);
