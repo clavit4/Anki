@@ -129,6 +129,21 @@ var LOG_QUERY_PARAMS = 'fm=1&fd=0&fl=1'; // from the user-supplied sample URLs, 
 var SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 var MAX_PAGES = 30; // safety cap -- normal guild activity needs far fewer pages to span a week
 
+// Confirmed live (user tested on their phone): guildstats.eu does not
+// send Access-Control-Allow-Origin, so a direct fetch() from this page
+// (on the clavit4.github.io origin) is blocked by the browser's own
+// CORS check before any response is even read. Routed through a public
+// CORS-proxy passthrough instead -- allorigins.win's /raw endpoint
+// fetches the target server-side and returns its body unmodified with
+// permissive CORS headers of its own. This is a real third-party
+// dependency (requests go through allorigins' servers, and its
+// uptime/rate-limits aren't under this repo's control) -- if it ever
+// stops working, swap PROXY_URL_FOR for a different passthrough
+// (e.g. corsproxy.io) rather than assuming guildstats.eu itself changed.
+function proxiedUrl(targetUrl) {
+  return 'https://api.allorigins.win/raw?url=' + encodeURIComponent(targetUrl);
+}
+
 var $ = function (id) { return document.getElementById(id); };
 var contentEl = $('lbContent');
 
@@ -177,9 +192,9 @@ async function fetchRecentLogEntries() {
   var all = [];
   var start = 0;
   for (var page = 1; page <= MAX_PAGES; page++) {
-    var url = GUILD_LOG_BASE + '?guild=' + encodeURIComponent(GUILD_NAME) +
+    var targetUrl = GUILD_LOG_BASE + '?guild=' + encodeURIComponent(GUILD_NAME) +
       '&page=' + page + '&' + LOG_QUERY_PARAMS + '&start=' + start;
-    var res = await fetch(url);
+    var res = await fetch(proxiedUrl(targetUrl));
     if (!res.ok) throw new Error('HTTP ' + res.status + ' fetching page ' + page);
     var html = await res.text();
     var parsed = parseLogFragment(html);
@@ -217,7 +232,7 @@ function renderError(err) {
     '<div class="lb-state is-error">' +
     '<p>Could not load the guild log.</p>' +
     '<small>' + (err && err.message ? err.message : 'Unknown error') +
-    ' — if this is a network/CORS error, guildstats.eu may not allow this page to read its data directly.</small>' +
+    ' — the CORS-proxy relay (allorigins.win) may be down or rate-limited.</small>' +
     '<br><button class="lb-refresh-btn" type="button" id="lbRetryBtn">Try again</button>' +
     '</div>';
   $('lbRetryBtn').addEventListener('click', load);
