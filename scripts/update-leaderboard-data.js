@@ -24,6 +24,17 @@ const SEVEN_DAYS_MS = 7 * 24 * 60 * 60 * 1000;
 const MAX_PAGES = 40; // safety cap -- normal guild activity needs far fewer pages to span a week
 const OUTPUT_PATH = path.join(__dirname, '..', 'games', 'leaderboard-data.json');
 
+// guildstats.eu returned HTTP 403 to Node's default fetch (no headers
+// at all) when this first ran as a GitHub Action -- a basic WAF/proxy
+// rule rejecting requests with no User-Agent, not an auth issue.
+// Identifies this script honestly as a bot (not impersonating a
+// browser) -- same convention as e.g. Googlebot's own User-Agent
+// string naming itself and linking back to information about it.
+const REQUEST_HEADERS = {
+  'User-Agent': 'AnkiLeaderboardBot/1.0 (+https://github.com/clavit4/Anki; personal guild-activity leaderboard)',
+  'Accept': 'text/html',
+};
+
 // Scopes the raw response down to just the mobile stacked-feed markup
 // (div.divide-y ... up to the following desktop <table>) -- the same
 // entries appear twice in the full response (once per breakpoint
@@ -74,7 +85,7 @@ async function fetchRecentLogEntries() {
   let start = 0;
   for (let page = 1; page <= MAX_PAGES; page++) {
     const url = `${GUILD_LOG_BASE}?guild=${encodeURIComponent(GUILD_NAME)}&page=${page}&${LOG_QUERY_PARAMS}&start=${start}`;
-    const res = await fetch(url);
+    const res = await fetch(url, { headers: REQUEST_HEADERS });
     if (!res.ok) throw new Error(`HTTP ${res.status} fetching page ${page}`);
     const html = await res.text();
     const parsed = parseLogFragment(html);
