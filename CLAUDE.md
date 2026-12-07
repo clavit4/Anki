@@ -349,17 +349,21 @@ The third and fourth pages are **not** third-party — built from scratch in thi
   phone and got a CORS error, meaning `guildstats.eu` does not send
   `Access-Control-Allow-Origin` for the `clavit4.github.io` origin (this
   session's own network block meant it could never be tested ahead of
-  time; the user's real-device test was the only way to find out).
-  Fixed by routing every request through `proxiedUrl()` — wraps the real
-  `guildstats.eu` URL as `https://api.allorigins.win/raw?url=<encoded>`,
-  which fetches server-side on allorigins' end and returns the body with
-  its own permissive CORS headers. This is a real third-party dependency
-  now (uptime/rate-limits outside this repo's control) — if the
-  leaderboard starts erroring again later, check whether allorigins.win
-  itself is down/rate-limiting before assuming guildstats.eu changed
-  anything; the fix in that case is swapping `proxiedUrl()` for a
-  different public CORS-proxy passthrough (e.g. `corsproxy.io`), not
-  re-diagnosing CORS from scratch.
+  time; the user's real-device test was the only way to find out). First
+  fix routed every request through a single proxy
+  (`api.allorigins.win/raw?url=<encoded>`) — that alone wasn't durable
+  enough: a later real-device test reported it "down" outright. Now
+  `fetchViaProxies()` tries a short ordered list (`PROXIES` in the
+  script: `corsproxy.io`, then `allorigins.win`, then
+  `thingproxy.freeboard.io`) per page request, moving to the next one on
+  any failure (bad HTTP status, thrown error, or a suspiciously short
+  body treated as a placeholder/error page rather than real content —
+  the `text.length < 20` guard) and only giving up once every proxy in
+  the list has failed. All of these are real third-party dependencies
+  outside this repo's control — if the leaderboard errors again, check
+  whether all three proxies are simultaneously down/rate-limited (rare)
+  before assuming guildstats.eu itself changed; the fix is adding another
+  passthrough to `PROXIES`, not re-diagnosing CORS from scratch.
 
   **Stuck-on-"Loading" fix**: the first CORS-proxy version got reported
   as hanging forever on "Loading guild activity log…" (not erroring —
