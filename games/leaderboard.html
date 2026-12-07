@@ -8,16 +8,20 @@
 <style>
   /* Recreates the classic Tibia.com Highscores panel look (dark brown
      header bar + "Last Update" on the right, mid-brown column-header
-     row, cream/tan striped body rows, blue name links) rather than any
-     of the earlier from-scratch themes -- this is a direct reference
-     match, picked after several rejected original designs. See
+     row, muted cream striped body rows, blue name links) rather than
+     any of the earlier from-scratch themes -- this is a direct
+     reference match, picked after several rejected original designs.
+     The page itself is light/parchment like the real site, not a dark
+     shell around the panel -- an earlier pass wrapped it in a dark
+     brown page background and over-saturated the row stripe, which
+     read as "not actually like Tibia" and was corrected here. See
      CLAUDE.md's "games/leaderboard.html" section for that history. */
-  :root { --panel-border:#2b1d12; --header-dark:#4a3826; --col-header:#9c7b4f; --row-a:#ecdfc0; --row-b:#e0cfa0; --ink:#2b1d12; --link:#1a4fa0; --muted:#6b5a3f; }
+  :root { --page-bg:#f4ede0; --panel-border:#2b1d12; --header-dark:#4a3826; --col-header:#b89b6e; --row-a:#f1e8d3; --row-b:#e9ddc0; --ink:#2b1d12; --link:#1a4fa0; --muted:#6b5a3f; }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     min-height: 100vh;
-    background: #1a120b;
+    background: var(--page-bg);
     color: var(--ink);
     font-family: Verdana, Arial, sans-serif;
     padding: 10px;
@@ -26,7 +30,7 @@
     display: inline-block;
     background: none;
     border: 0;
-    color: #cbb892;
+    color: var(--muted);
     font: inherit;
     font-size: 12px;
     padding: 6px 2px;
@@ -39,7 +43,7 @@
     border: 2px solid var(--panel-border);
     border-radius: 4px;
     overflow: hidden;
-    box-shadow: 0 4px 16px rgba(0,0,0,.5);
+    box-shadow: 0 2px 8px rgba(43,29,18,.25);
   }
   .panel-header {
     background: linear-gradient(180deg, #5a4530, var(--header-dark) 60%, #2b1d12);
@@ -70,9 +74,7 @@
   tbody td { padding: 7px 8px; border-bottom: 1px solid rgba(43,29,18,.12); white-space: nowrap; }
   td.rank { color: var(--muted); width: 1%; text-align: center; font-weight: bold; }
   td.name { color: var(--link); font-weight: bold; overflow: hidden; text-overflow: ellipsis; }
-  td.lvl { text-align: right; font-variant-numeric: tabular-nums; }
-  td.lvl .arrow { color: var(--muted); margin: 0 3px; }
-  td.lvl .to { font-weight: bold; }
+  td.lvl { text-align: right; font-variant-numeric: tabular-nums; font-weight: bold; color: var(--ink); }
   .lb-state {
     max-width: 480px;
     margin: 0 auto;
@@ -141,12 +143,12 @@ function renderLeaderboard(data) {
   var html = '<div class="panel">' +
     '<div class="panel-header"><span>Highscores</span><span class="updated">Last update: ' + updated + '</span></div>' +
     '<table><colgroup><col class="rank"><col><col class="lvl"></colgroup>' +
-    '<thead><tr><th class="num">Rank</th><th>Name</th><th>Lvl</th></tr></thead><tbody>';
+    '<thead><tr><th class="num">Rank</th><th>Name</th><th class="num">Levels</th></tr></thead><tbody>';
   board.forEach(function (entry, i) {
     html += '<tr>' +
       '<td class="rank">' + (i + 1) + '</td>' +
       '<td class="name">' + entry.name + '</td>' +
-      '<td class="lvl">' + entry.fromLevel + '<span class="arrow">&gt;</span><span class="to">' + entry.toLevel + '</span></td>' +
+      '<td class="lvl">+' + entry.levels + '</td>' +
       '</tr>';
   });
   html += '</tbody></table></div>';
