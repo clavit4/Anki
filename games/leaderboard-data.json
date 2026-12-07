@@ -1,150 +1,216 @@
 {
-  "generatedAt": "2026-12-07T12:59:09.631Z",
+  "generatedAt": "2026-12-07T13:11:29.225Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Vizhen Imperator",
+      "fromLevel": 203,
+      "toLevel": 228,
       "levels": 25
     },
     {
       "name": "Rabid Soul",
+      "fromLevel": 268,
+      "toLevel": 287,
       "levels": 19
     },
     {
       "name": "Argon Astyn",
-      "levels": 17
+      "fromLevel": 115,
+      "toLevel": 133,
+      "levels": 18
     },
     {
       "name": "Queen of Yalahar",
+      "fromLevel": 339,
+      "toLevel": 355,
       "levels": 16
-    },
-    {
-      "name": "Soul Draconis",
-      "levels": 16
-    },
-    {
-      "name": "Xuratis Thundershield",
-      "levels": 14
     },
     {
       "name": "Soggy Hands",
-      "levels": 13
+      "fromLevel": 103,
+      "toLevel": 117,
+      "levels": 14
     },
     {
-      "name": "The Lemon",
-      "levels": 13
+      "name": "Soul Draconis",
+      "fromLevel": 212,
+      "toLevel": 226,
+      "levels": 14
     },
     {
       "name": "Juanimal",
+      "fromLevel": 175,
+      "toLevel": 185,
       "levels": 10
     },
     {
       "name": "Juanny",
+      "fromLevel": 148,
+      "toLevel": 158,
       "levels": 10
     },
     {
       "name": "Twiceapiece",
+      "fromLevel": 129,
+      "toLevel": 139,
       "levels": 10
     },
     {
-      "name": "Saige Willow",
-      "levels": 9
+      "name": "Xuratis Thundershield",
+      "fromLevel": 207,
+      "toLevel": 217,
+      "levels": 10
     },
     {
       "name": "Beledril",
-      "levels": 8
-    },
-    {
-      "name": "Venom Hex",
-      "levels": 5
+      "fromLevel": 295,
+      "toLevel": 301,
+      "levels": 6
     },
     {
       "name": "Queen Oreily",
+      "fromLevel": 148,
+      "toLevel": 154,
+      "levels": 6
+    },
+    {
+      "name": "The Lemon",
+      "fromLevel": 542,
+      "toLevel": 548,
+      "levels": 6
+    },
+    {
+      "name": "Venom Hex",
+      "fromLevel": 141,
+      "toLevel": 146,
+      "levels": 5
+    },
+    {
+      "name": "Saige Willow",
+      "fromLevel": 238,
+      "toLevel": 242,
       "levels": 4
     },
     {
       "name": "Kallikantzaros",
+      "fromLevel": 118,
+      "toLevel": 121,
       "levels": 3
     },
     {
       "name": "Kevin Duude",
+      "fromLevel": 223,
+      "toLevel": 226,
       "levels": 3
     },
     {
       "name": "Kurokai",
+      "fromLevel": 208,
+      "toLevel": 211,
       "levels": 3
     },
     {
       "name": "Oilim Den Store",
-      "levels": 3
-    },
-    {
-      "name": "Powerhead",
+      "fromLevel": 327,
+      "toLevel": 330,
       "levels": 3
     },
     {
       "name": "Vex Pendragon",
+      "fromLevel": 144,
+      "toLevel": 147,
       "levels": 3
     },
     {
       "name": "Cococos",
+      "fromLevel": 292,
+      "toLevel": 294,
       "levels": 2
     },
     {
       "name": "Five Strings",
+      "fromLevel": 542,
+      "toLevel": 544,
       "levels": 2
     },
     {
       "name": "Ignatziel",
+      "fromLevel": 418,
+      "toLevel": 420,
       "levels": 2
     },
     {
       "name": "New Roz",
+      "fromLevel": 239,
+      "toLevel": 241,
+      "levels": 2
+    },
+    {
+      "name": "Powerhead",
+      "fromLevel": 203,
+      "toLevel": 205,
       "levels": 2
     },
     {
       "name": "Sad",
+      "fromLevel": 180,
+      "toLevel": 182,
       "levels": 2
     },
     {
       "name": "Saruinz",
+      "fromLevel": 1042,
+      "toLevel": 1044,
       "levels": 2
     },
     {
       "name": "Bo band",
+      "fromLevel": 349,
+      "toLevel": 350,
       "levels": 1
     },
     {
       "name": "Brage Hawk",
+      "fromLevel": 340,
+      "toLevel": 341,
       "levels": 1
     },
     {
       "name": "Bright Hero",
-      "levels": 1
-    },
-    {
-      "name": "Darem Leywin",
+      "fromLevel": 138,
+      "toLevel": 139,
       "levels": 1
     },
     {
       "name": "Get Shwifty",
+      "fromLevel": 203,
+      "toLevel": 204,
       "levels": 1
     },
     {
       "name": "Kuroshikii",
+      "fromLevel": 142,
+      "toLevel": 143,
       "levels": 1
     },
     {
       "name": "Kurotsuki Neko",
+      "fromLevel": 132,
+      "toLevel": 133,
       "levels": 1
     },
     {
       "name": "Nekoyoru",
+      "fromLevel": 201,
+      "toLevel": 202,
       "levels": 1
     },
     {
       "name": "Ortaaz",
+      "fromLevel": 549,
+      "toLevel": 550,
       "levels": 1
     }
   ]
