@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-08T02:47:32.688Z",
+  "generatedAt": "2026-12-08T13:57:20.806Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Vizhen Imperator",
-      "fromLevel": 203,
+      "fromLevel": 204,
       "toLevel": 230,
-      "levels": 27
-    },
-    {
-      "name": "Rabid Soul",
-      "fromLevel": 269,
-      "toLevel": 289,
-      "levels": 20
+      "levels": 26
     },
     {
       "name": "Argon Astyn",
       "fromLevel": 116,
-      "toLevel": 133,
-      "levels": 17
+      "toLevel": 137,
+      "levels": 21
+    },
+    {
+      "name": "Rabid Soul",
+      "fromLevel": 269,
+      "toLevel": 290,
+      "levels": 21
     },
     {
       "name": "Queen of Yalahar",
-      "fromLevel": 341,
+      "fromLevel": 342,
       "toLevel": 358,
-      "levels": 17
+      "levels": 16
     },
     {
       "name": "Soul Draconis",
       "fromLevel": 214,
-      "toLevel": 227,
-      "levels": 13
+      "toLevel": 229,
+      "levels": 15
     },
     {
       "name": "Xuratis Thundershield",
@@ -47,15 +47,15 @@
     },
     {
       "name": "Juanimal",
-      "fromLevel": 175,
+      "fromLevel": 176,
       "toLevel": 186,
-      "levels": 11
+      "levels": 10
     },
     {
       "name": "Juanny",
-      "fromLevel": 148,
+      "fromLevel": 149,
       "toLevel": 159,
-      "levels": 11
+      "levels": 10
     },
     {
       "name": "Twiceapiece",
@@ -76,22 +76,28 @@
       "levels": 6
     },
     {
+      "name": "Saige Willow",
+      "fromLevel": 239,
+      "toLevel": 245,
+      "levels": 6
+    },
+    {
       "name": "The Lemon",
       "fromLevel": 542,
       "toLevel": 548,
       "levels": 6
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 239,
-      "toLevel": 244,
-      "levels": 5
-    },
-    {
       "name": "Venom Hex",
       "fromLevel": 141,
       "toLevel": 146,
       "levels": 5
+    },
+    {
+      "name": "Kevin Duude",
+      "fromLevel": 224,
+      "toLevel": 228,
+      "levels": 4
     },
     {
       "name": "Five Strings",
@@ -109,12 +115,6 @@
       "name": "Kallikantzaros",
       "fromLevel": 118,
       "toLevel": 121,
-      "levels": 3
-    },
-    {
-      "name": "Kevin Duude",
-      "fromLevel": 224,
-      "toLevel": 227,
       "levels": 3
     },
     {
@@ -158,12 +158,6 @@
       "fromLevel": 145,
       "toLevel": 147,
       "levels": 2
-    },
-    {
-      "name": "Bo band",
-      "fromLevel": 349,
-      "toLevel": 350,
-      "levels": 1
     },
     {
       "name": "Brage Hawk",
