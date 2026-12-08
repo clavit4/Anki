@@ -1,55 +1,61 @@
 {
-  "generatedAt": "2026-12-07T13:11:29.225Z",
+  "generatedAt": "2026-12-08T02:47:32.688Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Vizhen Imperator",
       "fromLevel": 203,
-      "toLevel": 228,
-      "levels": 25
+      "toLevel": 230,
+      "levels": 27
     },
     {
       "name": "Rabid Soul",
-      "fromLevel": 268,
-      "toLevel": 287,
-      "levels": 19
+      "fromLevel": 269,
+      "toLevel": 289,
+      "levels": 20
     },
     {
       "name": "Argon Astyn",
-      "fromLevel": 115,
+      "fromLevel": 116,
       "toLevel": 133,
-      "levels": 18
+      "levels": 17
     },
     {
       "name": "Queen of Yalahar",
-      "fromLevel": 339,
-      "toLevel": 355,
-      "levels": 16
-    },
-    {
-      "name": "Soggy Hands",
-      "fromLevel": 103,
-      "toLevel": 117,
-      "levels": 14
+      "fromLevel": 341,
+      "toLevel": 358,
+      "levels": 17
     },
     {
       "name": "Soul Draconis",
-      "fromLevel": 212,
-      "toLevel": 226,
-      "levels": 14
+      "fromLevel": 214,
+      "toLevel": 227,
+      "levels": 13
+    },
+    {
+      "name": "Xuratis Thundershield",
+      "fromLevel": 208,
+      "toLevel": 221,
+      "levels": 13
+    },
+    {
+      "name": "Soggy Hands",
+      "fromLevel": 105,
+      "toLevel": 117,
+      "levels": 12
     },
     {
       "name": "Juanimal",
       "fromLevel": 175,
-      "toLevel": 185,
-      "levels": 10
+      "toLevel": 186,
+      "levels": 11
     },
     {
       "name": "Juanny",
       "fromLevel": 148,
-      "toLevel": 158,
-      "levels": 10
+      "toLevel": 159,
+      "levels": 11
     },
     {
       "name": "Twiceapiece",
@@ -58,21 +64,15 @@
       "levels": 10
     },
     {
-      "name": "Xuratis Thundershield",
-      "fromLevel": 207,
-      "toLevel": 217,
-      "levels": 10
-    },
-    {
       "name": "Beledril",
       "fromLevel": 295,
-      "toLevel": 301,
-      "levels": 6
+      "toLevel": 303,
+      "levels": 8
     },
     {
       "name": "Queen Oreily",
-      "fromLevel": 148,
-      "toLevel": 154,
+      "fromLevel": 150,
+      "toLevel": 156,
       "levels": 6
     },
     {
@@ -82,16 +82,28 @@
       "levels": 6
     },
     {
+      "name": "Saige Willow",
+      "fromLevel": 239,
+      "toLevel": 244,
+      "levels": 5
+    },
+    {
       "name": "Venom Hex",
       "fromLevel": 141,
       "toLevel": 146,
       "levels": 5
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 238,
-      "toLevel": 242,
-      "levels": 4
+      "name": "Five Strings",
+      "fromLevel": 542,
+      "toLevel": 545,
+      "levels": 3
+    },
+    {
+      "name": "Ignatziel",
+      "fromLevel": 418,
+      "toLevel": 421,
+      "levels": 3
     },
     {
       "name": "Kallikantzaros",
@@ -101,8 +113,8 @@
     },
     {
       "name": "Kevin Duude",
-      "fromLevel": 223,
-      "toLevel": 226,
+      "fromLevel": 224,
+      "toLevel": 227,
       "levels": 3
     },
     {
@@ -112,39 +124,15 @@
       "levels": 3
     },
     {
-      "name": "Oilim Den Store",
-      "fromLevel": 327,
-      "toLevel": 330,
-      "levels": 3
-    },
-    {
-      "name": "Vex Pendragon",
-      "fromLevel": 144,
-      "toLevel": 147,
-      "levels": 3
-    },
-    {
       "name": "Cococos",
-      "fromLevel": 292,
-      "toLevel": 294,
+      "fromLevel": 293,
+      "toLevel": 295,
       "levels": 2
     },
     {
-      "name": "Five Strings",
-      "fromLevel": 542,
-      "toLevel": 544,
-      "levels": 2
-    },
-    {
-      "name": "Ignatziel",
-      "fromLevel": 418,
-      "toLevel": 420,
-      "levels": 2
-    },
-    {
-      "name": "New Roz",
-      "fromLevel": 239,
-      "toLevel": 241,
+      "name": "Oilim Den Store",
+      "fromLevel": 328,
+      "toLevel": 330,
       "levels": 2
     },
     {
@@ -161,8 +149,14 @@
     },
     {
       "name": "Saruinz",
-      "fromLevel": 1042,
-      "toLevel": 1044,
+      "fromLevel": 1043,
+      "toLevel": 1045,
+      "levels": 2
+    },
+    {
+      "name": "Vex Pendragon",
+      "fromLevel": 145,
+      "toLevel": 147,
       "levels": 2
     },
     {
@@ -184,9 +178,15 @@
       "levels": 1
     },
     {
-      "name": "Get Shwifty",
-      "fromLevel": 203,
-      "toLevel": 204,
+      "name": "Darem Leywin",
+      "fromLevel": 465,
+      "toLevel": 466,
+      "levels": 1
+    },
+    {
+      "name": "Dragoneri",
+      "fromLevel": 106,
+      "toLevel": 107,
       "levels": 1
     },
     {
@@ -205,6 +205,12 @@
       "name": "Nekoyoru",
       "fromLevel": 201,
       "toLevel": 202,
+      "levels": 1
+    },
+    {
+      "name": "New Roz",
+      "fromLevel": 240,
+      "toLevel": 241,
       "levels": 1
     },
     {
