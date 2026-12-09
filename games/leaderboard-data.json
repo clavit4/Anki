@@ -1,48 +1,42 @@
 {
-  "generatedAt": "2026-12-08T13:57:20.806Z",
+  "generatedAt": "2026-12-09T12:21:38.842Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Vizhen Imperator",
-      "fromLevel": 204,
-      "toLevel": 230,
+      "fromLevel": 206,
+      "toLevel": 232,
       "levels": 26
     },
     {
-      "name": "Argon Astyn",
-      "fromLevel": 116,
-      "toLevel": 137,
-      "levels": 21
-    },
-    {
       "name": "Rabid Soul",
-      "fromLevel": 269,
-      "toLevel": 290,
-      "levels": 21
-    },
-    {
-      "name": "Queen of Yalahar",
-      "fromLevel": 342,
-      "toLevel": 358,
-      "levels": 16
+      "fromLevel": 270,
+      "toLevel": 293,
+      "levels": 23
     },
     {
       "name": "Soul Draconis",
       "fromLevel": 214,
-      "toLevel": 229,
-      "levels": 15
+      "toLevel": 233,
+      "levels": 19
+    },
+    {
+      "name": "Argon Astyn",
+      "fromLevel": 122,
+      "toLevel": 138,
+      "levels": 16
+    },
+    {
+      "name": "Queen of Yalahar",
+      "fromLevel": 345,
+      "toLevel": 361,
+      "levels": 16
     },
     {
       "name": "Xuratis Thundershield",
-      "fromLevel": 208,
+      "fromLevel": 209,
       "toLevel": 221,
-      "levels": 13
-    },
-    {
-      "name": "Soggy Hands",
-      "fromLevel": 105,
-      "toLevel": 117,
       "levels": 12
     },
     {
@@ -52,16 +46,16 @@
       "levels": 10
     },
     {
-      "name": "Juanny",
-      "fromLevel": 149,
-      "toLevel": 159,
+      "name": "Soggy Hands",
+      "fromLevel": 108,
+      "toLevel": 118,
       "levels": 10
     },
     {
-      "name": "Twiceapiece",
-      "fromLevel": 129,
-      "toLevel": 139,
-      "levels": 10
+      "name": "Juanny",
+      "fromLevel": 150,
+      "toLevel": 159,
+      "levels": 9
     },
     {
       "name": "Beledril",
@@ -70,16 +64,16 @@
       "levels": 8
     },
     {
-      "name": "Queen Oreily",
-      "fromLevel": 150,
-      "toLevel": 156,
-      "levels": 6
+      "name": "Twiceapiece",
+      "fromLevel": 131,
+      "toLevel": 139,
+      "levels": 8
     },
     {
       "name": "Saige Willow",
       "fromLevel": 239,
-      "toLevel": 245,
-      "levels": 6
+      "toLevel": 246,
+      "levels": 7
     },
     {
       "name": "The Lemon",
@@ -94,9 +88,9 @@
       "levels": 5
     },
     {
-      "name": "Kevin Duude",
-      "fromLevel": 224,
-      "toLevel": 228,
+      "name": "Queen Oreily",
+      "fromLevel": 153,
+      "toLevel": 157,
       "levels": 4
     },
     {
@@ -112,21 +106,27 @@
       "levels": 3
     },
     {
-      "name": "Kallikantzaros",
-      "fromLevel": 118,
-      "toLevel": 121,
-      "levels": 3
-    },
-    {
-      "name": "Kurokai",
-      "fromLevel": 208,
-      "toLevel": 211,
+      "name": "Ortaaz",
+      "fromLevel": 549,
+      "toLevel": 552,
       "levels": 3
     },
     {
       "name": "Cococos",
       "fromLevel": 293,
       "toLevel": 295,
+      "levels": 2
+    },
+    {
+      "name": "Kevin Duude",
+      "fromLevel": 226,
+      "toLevel": 228,
+      "levels": 2
+    },
+    {
+      "name": "Kurokai",
+      "fromLevel": 209,
+      "toLevel": 211,
       "levels": 2
     },
     {
@@ -142,21 +142,9 @@
       "levels": 2
     },
     {
-      "name": "Sad",
-      "fromLevel": 180,
-      "toLevel": 182,
-      "levels": 2
-    },
-    {
       "name": "Saruinz",
       "fromLevel": 1043,
       "toLevel": 1045,
-      "levels": 2
-    },
-    {
-      "name": "Vex Pendragon",
-      "fromLevel": 145,
-      "toLevel": 147,
       "levels": 2
     },
     {
@@ -184,9 +172,15 @@
       "levels": 1
     },
     {
-      "name": "Kuroshikii",
-      "fromLevel": 142,
-      "toLevel": 143,
+      "name": "Kageneko",
+      "fromLevel": 157,
+      "toLevel": 158,
+      "levels": 1
+    },
+    {
+      "name": "Kiluta Thundershield",
+      "fromLevel": 254,
+      "toLevel": 255,
       "levels": 1
     },
     {
@@ -196,9 +190,9 @@
       "levels": 1
     },
     {
-      "name": "Nekoyoru",
-      "fromLevel": 201,
-      "toLevel": 202,
+      "name": "Nefroti Ironman",
+      "fromLevel": 501,
+      "toLevel": 502,
       "levels": 1
     },
     {
@@ -208,9 +202,15 @@
       "levels": 1
     },
     {
-      "name": "Ortaaz",
-      "fromLevel": 549,
-      "toLevel": 550,
+      "name": "Shiraneko",
+      "fromLevel": 128,
+      "toLevel": 129,
+      "levels": 1
+    },
+    {
+      "name": "Vex Pendragon",
+      "fromLevel": 146,
+      "toLevel": 147,
       "levels": 1
     }
   ]
