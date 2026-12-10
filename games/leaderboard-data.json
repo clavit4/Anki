@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:57:22.987Z",
+  "generatedAt": "2026-12-10T14:29:48.257Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
@@ -12,20 +12,20 @@
     {
       "name": "Rabid Soul",
       "fromLevel": 274,
-      "toLevel": 293,
-      "levels": 19
+      "toLevel": 294,
+      "levels": 20
     },
     {
       "name": "Soul Draconis",
       "fromLevel": 218,
-      "toLevel": 236,
-      "levels": 18
+      "toLevel": 238,
+      "levels": 20
     },
     {
       "name": "Queen of Yalahar",
       "fromLevel": 347,
-      "toLevel": 364,
-      "levels": 17
+      "toLevel": 365,
+      "levels": 18
     },
     {
       "name": "Argon Astyn",
@@ -41,9 +41,15 @@
     },
     {
       "name": "Juanimal",
-      "fromLevel": 176,
+      "fromLevel": 177,
       "toLevel": 187,
-      "levels": 11
+      "levels": 10
+    },
+    {
+      "name": "Twiceapiece",
+      "fromLevel": 133,
+      "toLevel": 143,
+      "levels": 10
     },
     {
       "name": "Juanny",
@@ -52,34 +58,28 @@
       "levels": 9
     },
     {
-      "name": "Twiceapiece",
-      "fromLevel": 133,
-      "toLevel": 142,
+      "name": "Saige Willow",
+      "fromLevel": 239,
+      "toLevel": 248,
       "levels": 9
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 239,
-      "toLevel": 247,
-      "levels": 8
-    },
-    {
       "name": "Soggy Hands",
-      "fromLevel": 110,
+      "fromLevel": 111,
       "toLevel": 118,
-      "levels": 8
-    },
-    {
-      "name": "Beledril",
-      "fromLevel": 296,
-      "toLevel": 303,
       "levels": 7
     },
     {
-      "name": "The Lemon",
-      "fromLevel": 542,
-      "toLevel": 548,
+      "name": "Beledril",
+      "fromLevel": 297,
+      "toLevel": 303,
       "levels": 6
+    },
+    {
+      "name": "The Lemon",
+      "fromLevel": 543,
+      "toLevel": 548,
+      "levels": 5
     },
     {
       "name": "Venom Hex",
@@ -106,6 +106,12 @@
       "levels": 3
     },
     {
+      "name": "Kevin Duude",
+      "fromLevel": 226,
+      "toLevel": 229,
+      "levels": 3
+    },
+    {
       "name": "Cococos",
       "fromLevel": 293,
       "toLevel": 295,
@@ -115,12 +121,6 @@
       "name": "Five Strings",
       "fromLevel": 543,
       "toLevel": 545,
-      "levels": 2
-    },
-    {
-      "name": "Kevin Duude",
-      "fromLevel": 226,
-      "toLevel": 228,
       "levels": 2
     },
     {
@@ -145,6 +145,12 @@
       "name": "Saruinz",
       "fromLevel": 1043,
       "toLevel": 1045,
+      "levels": 2
+    },
+    {
+      "name": "Vex Pendragon",
+      "fromLevel": 146,
+      "toLevel": 148,
       "levels": 2
     },
     {
@@ -211,12 +217,6 @@
       "name": "Shiraneko",
       "fromLevel": 128,
       "toLevel": 129,
-      "levels": 1
-    },
-    {
-      "name": "Vex Pendragon",
-      "fromLevel": 146,
-      "toLevel": 147,
       "levels": 1
     }
   ]
