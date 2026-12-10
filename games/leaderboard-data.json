@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T14:29:48.257Z",
+  "generatedAt": "2026-12-10T19:24:22.429Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
@@ -10,15 +10,9 @@
       "levels": 26
     },
     {
-      "name": "Rabid Soul",
-      "fromLevel": 274,
-      "toLevel": 294,
-      "levels": 20
-    },
-    {
       "name": "Soul Draconis",
-      "fromLevel": 218,
-      "toLevel": 238,
+      "fromLevel": 219,
+      "toLevel": 239,
       "levels": 20
     },
     {
@@ -34,6 +28,12 @@
       "levels": 16
     },
     {
+      "name": "Rabid Soul",
+      "fromLevel": 279,
+      "toLevel": 294,
+      "levels": 15
+    },
+    {
       "name": "Xuratis Thundershield",
       "fromLevel": 209,
       "toLevel": 221,
@@ -43,6 +43,12 @@
       "name": "Juanimal",
       "fromLevel": 177,
       "toLevel": 187,
+      "levels": 10
+    },
+    {
+      "name": "Saige Willow",
+      "fromLevel": 239,
+      "toLevel": 249,
       "levels": 10
     },
     {
@@ -58,22 +64,16 @@
       "levels": 9
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 239,
-      "toLevel": 248,
-      "levels": 9
-    },
-    {
       "name": "Soggy Hands",
-      "fromLevel": 111,
+      "fromLevel": 112,
       "toLevel": 118,
-      "levels": 7
+      "levels": 6
     },
     {
       "name": "Beledril",
-      "fromLevel": 297,
+      "fromLevel": 298,
       "toLevel": 303,
-      "levels": 6
+      "levels": 5
     },
     {
       "name": "The Lemon",
@@ -124,6 +124,12 @@
       "levels": 2
     },
     {
+      "name": "Jail Shank",
+      "fromLevel": 99,
+      "toLevel": 101,
+      "levels": 2
+    },
+    {
       "name": "Kurokai",
       "fromLevel": 209,
       "toLevel": 211,
@@ -133,18 +139,6 @@
       "name": "Oilim Den Store",
       "fromLevel": 328,
       "toLevel": 330,
-      "levels": 2
-    },
-    {
-      "name": "Powerhead",
-      "fromLevel": 203,
-      "toLevel": 205,
-      "levels": 2
-    },
-    {
-      "name": "Saruinz",
-      "fromLevel": 1043,
-      "toLevel": 1045,
       "levels": 2
     },
     {
@@ -211,6 +205,18 @@
       "name": "New Roz",
       "fromLevel": 240,
       "toLevel": 241,
+      "levels": 1
+    },
+    {
+      "name": "Powerhead",
+      "fromLevel": 203,
+      "toLevel": 204,
+      "levels": 1
+    },
+    {
+      "name": "Saruinz",
+      "fromLevel": 1044,
+      "toLevel": 1045,
       "levels": 1
     },
     {
