@@ -1,36 +1,36 @@
 {
-  "generatedAt": "2026-12-09T12:21:38.842Z",
+  "generatedAt": "2026-12-10T03:57:22.987Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Vizhen Imperator",
-      "fromLevel": 206,
-      "toLevel": 232,
+      "fromLevel": 208,
+      "toLevel": 234,
       "levels": 26
     },
     {
       "name": "Rabid Soul",
-      "fromLevel": 270,
+      "fromLevel": 274,
       "toLevel": 293,
-      "levels": 23
+      "levels": 19
     },
     {
       "name": "Soul Draconis",
-      "fromLevel": 214,
-      "toLevel": 233,
-      "levels": 19
+      "fromLevel": 218,
+      "toLevel": 236,
+      "levels": 18
+    },
+    {
+      "name": "Queen of Yalahar",
+      "fromLevel": 347,
+      "toLevel": 364,
+      "levels": 17
     },
     {
       "name": "Argon Astyn",
       "fromLevel": 122,
       "toLevel": 138,
-      "levels": 16
-    },
-    {
-      "name": "Queen of Yalahar",
-      "fromLevel": 345,
-      "toLevel": 361,
       "levels": 16
     },
     {
@@ -42,37 +42,37 @@
     {
       "name": "Juanimal",
       "fromLevel": 176,
-      "toLevel": 186,
-      "levels": 10
-    },
-    {
-      "name": "Soggy Hands",
-      "fromLevel": 108,
-      "toLevel": 118,
-      "levels": 10
+      "toLevel": 187,
+      "levels": 11
     },
     {
       "name": "Juanny",
-      "fromLevel": 150,
-      "toLevel": 159,
+      "fromLevel": 151,
+      "toLevel": 160,
       "levels": 9
     },
     {
-      "name": "Beledril",
-      "fromLevel": 295,
-      "toLevel": 303,
-      "levels": 8
-    },
-    {
       "name": "Twiceapiece",
-      "fromLevel": 131,
-      "toLevel": 139,
-      "levels": 8
+      "fromLevel": 133,
+      "toLevel": 142,
+      "levels": 9
     },
     {
       "name": "Saige Willow",
       "fromLevel": 239,
-      "toLevel": 246,
+      "toLevel": 247,
+      "levels": 8
+    },
+    {
+      "name": "Soggy Hands",
+      "fromLevel": 110,
+      "toLevel": 118,
+      "levels": 8
+    },
+    {
+      "name": "Beledril",
+      "fromLevel": 296,
+      "toLevel": 303,
       "levels": 7
     },
     {
@@ -88,16 +88,16 @@
       "levels": 5
     },
     {
+      "name": "Ortaaz",
+      "fromLevel": 549,
+      "toLevel": 553,
+      "levels": 4
+    },
+    {
       "name": "Queen Oreily",
       "fromLevel": 153,
       "toLevel": 157,
       "levels": 4
-    },
-    {
-      "name": "Five Strings",
-      "fromLevel": 542,
-      "toLevel": 545,
-      "levels": 3
     },
     {
       "name": "Ignatziel",
@@ -106,15 +106,15 @@
       "levels": 3
     },
     {
-      "name": "Ortaaz",
-      "fromLevel": 549,
-      "toLevel": 552,
-      "levels": 3
-    },
-    {
       "name": "Cococos",
       "fromLevel": 293,
       "toLevel": 295,
+      "levels": 2
+    },
+    {
+      "name": "Five Strings",
+      "fromLevel": 543,
+      "toLevel": 545,
       "levels": 2
     },
     {
@@ -187,6 +187,12 @@
       "name": "Kurotsuki Neko",
       "fromLevel": 132,
       "toLevel": 133,
+      "levels": 1
+    },
+    {
+      "name": "Lazy Snorlax",
+      "fromLevel": 839,
+      "toLevel": 840,
       "levels": 1
     },
     {
