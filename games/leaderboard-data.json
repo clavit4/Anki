@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T09:59:02.707Z",
+  "generatedAt": "2026-12-12T03:11:16.821Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
@@ -10,16 +10,16 @@
       "levels": 24
     },
     {
-      "name": "Soul Draconis",
-      "fromLevel": 220,
-      "toLevel": 241,
-      "levels": 21
+      "name": "Queen of Yalahar",
+      "fromLevel": 350,
+      "toLevel": 372,
+      "levels": 22
     },
     {
-      "name": "Queen of Yalahar",
-      "fromLevel": 349,
-      "toLevel": 366,
-      "levels": 17
+      "name": "Soul Draconis",
+      "fromLevel": 222,
+      "toLevel": 243,
+      "levels": 21
     },
     {
       "name": "Argon Astyn",
@@ -28,21 +28,15 @@
       "levels": 16
     },
     {
-      "name": "Rabid Soul",
-      "fromLevel": 279,
-      "toLevel": 294,
-      "levels": 15
+      "name": "Impheriel",
+      "fromLevel": 285,
+      "toLevel": 296,
+      "levels": 11
     },
     {
       "name": "Twiceapiece",
-      "fromLevel": 134,
+      "fromLevel": 136,
       "toLevel": 147,
-      "levels": 13
-    },
-    {
-      "name": "Juanny",
-      "fromLevel": 151,
-      "toLevel": 162,
       "levels": 11
     },
     {
@@ -52,9 +46,9 @@
       "levels": 10
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 240,
-      "toLevel": 250,
+      "name": "Juanny",
+      "fromLevel": 152,
+      "toLevel": 162,
       "levels": 10
     },
     {
@@ -62,6 +56,12 @@
       "fromLevel": 211,
       "toLevel": 221,
       "levels": 10
+    },
+    {
+      "name": "Saige Willow",
+      "fromLevel": 241,
+      "toLevel": 250,
+      "levels": 9
     },
     {
       "name": "Jail Shank",
@@ -77,26 +77,14 @@
     },
     {
       "name": "Beledril",
-      "fromLevel": 298,
-      "toLevel": 303,
-      "levels": 5
+      "fromLevel": 300,
+      "toLevel": 304,
+      "levels": 4
     },
     {
-      "name": "Soggy Hands",
-      "fromLevel": 113,
-      "toLevel": 118,
-      "levels": 5
-    },
-    {
-      "name": "Venom Hex",
-      "fromLevel": 141,
-      "toLevel": 146,
-      "levels": 5
-    },
-    {
-      "name": "Ortaaz",
-      "fromLevel": 549,
-      "toLevel": 553,
+      "name": "Kevin Duude",
+      "fromLevel": 226,
+      "toLevel": 230,
       "levels": 4
     },
     {
@@ -106,15 +94,39 @@
       "levels": 4
     },
     {
-      "name": "Kevin Duude",
-      "fromLevel": 226,
-      "toLevel": 229,
-      "levels": 3
+      "name": "Soggy Hands",
+      "fromLevel": 114,
+      "toLevel": 118,
+      "levels": 4
+    },
+    {
+      "name": "Venom Hex",
+      "fromLevel": 144,
+      "toLevel": 148,
+      "levels": 4
     },
     {
       "name": "Oilim Den Store",
       "fromLevel": 328,
       "toLevel": 331,
+      "levels": 3
+    },
+    {
+      "name": "Ortaaz",
+      "fromLevel": 550,
+      "toLevel": 553,
+      "levels": 3
+    },
+    {
+      "name": "Saruinz",
+      "fromLevel": 1044,
+      "toLevel": 1047,
+      "levels": 3
+    },
+    {
+      "name": "Zekills",
+      "fromLevel": 190,
+      "toLevel": 193,
       "levels": 3
     },
     {
@@ -127,12 +139,6 @@
       "name": "Five Strings",
       "fromLevel": 543,
       "toLevel": 545,
-      "levels": 2
-    },
-    {
-      "name": "Ignatziel",
-      "fromLevel": 419,
-      "toLevel": 421,
       "levels": 2
     },
     {
@@ -154,18 +160,6 @@
       "levels": 2
     },
     {
-      "name": "Zekills",
-      "fromLevel": 190,
-      "toLevel": 192,
-      "levels": 2
-    },
-    {
-      "name": "Brage Hawk",
-      "fromLevel": 340,
-      "toLevel": 341,
-      "levels": 1
-    },
-    {
       "name": "Darem Leywin",
       "fromLevel": 465,
       "toLevel": 466,
@@ -181,6 +175,12 @@
       "name": "Dragoneri",
       "fromLevel": 106,
       "toLevel": 107,
+      "levels": 1
+    },
+    {
+      "name": "Ignatziel",
+      "fromLevel": 420,
+      "toLevel": 421,
       "levels": 1
     },
     {
@@ -211,12 +211,6 @@
       "name": "Powerhead",
       "fromLevel": 203,
       "toLevel": 204,
-      "levels": 1
-    },
-    {
-      "name": "Saruinz",
-      "fromLevel": 1044,
-      "toLevel": 1045,
       "levels": 1
     },
     {
