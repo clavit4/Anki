@@ -1,25 +1,25 @@
 {
-  "generatedAt": "2026-12-12T03:11:16.821Z",
+  "generatedAt": "2026-12-12T19:18:47.458Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Vizhen Imperator",
-      "fromLevel": 212,
-      "toLevel": 236,
-      "levels": 24
+      "fromLevel": 216,
+      "toLevel": 241,
+      "levels": 25
     },
     {
       "name": "Queen of Yalahar",
-      "fromLevel": 350,
-      "toLevel": 372,
-      "levels": 22
+      "fromLevel": 351,
+      "toLevel": 374,
+      "levels": 23
     },
     {
       "name": "Soul Draconis",
-      "fromLevel": 222,
-      "toLevel": 243,
-      "levels": 21
+      "fromLevel": 224,
+      "toLevel": 246,
+      "levels": 22
     },
     {
       "name": "Argon Astyn",
@@ -28,27 +28,27 @@
       "levels": 16
     },
     {
-      "name": "Impheriel",
-      "fromLevel": 285,
-      "toLevel": 296,
+      "name": "Juanimal",
+      "fromLevel": 181,
+      "toLevel": 192,
       "levels": 11
     },
     {
       "name": "Twiceapiece",
-      "fromLevel": 136,
-      "toLevel": 147,
+      "fromLevel": 138,
+      "toLevel": 149,
       "levels": 11
     },
     {
-      "name": "Juanimal",
-      "fromLevel": 179,
-      "toLevel": 189,
+      "name": "Impheriel",
+      "fromLevel": 286,
+      "toLevel": 296,
       "levels": 10
     },
     {
-      "name": "Juanny",
-      "fromLevel": 152,
-      "toLevel": 162,
+      "name": "Saige Willow",
+      "fromLevel": 242,
+      "toLevel": 252,
       "levels": 10
     },
     {
@@ -58,9 +58,9 @@
       "levels": 10
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 241,
-      "toLevel": 250,
+      "name": "Juanny",
+      "fromLevel": 153,
+      "toLevel": 162,
       "levels": 9
     },
     {
@@ -76,21 +76,21 @@
       "levels": 6
     },
     {
-      "name": "Beledril",
-      "fromLevel": 300,
-      "toLevel": 304,
-      "levels": 4
-    },
-    {
       "name": "Kevin Duude",
       "fromLevel": 226,
-      "toLevel": 230,
-      "levels": 4
+      "toLevel": 231,
+      "levels": 5
     },
     {
       "name": "Queen Oreily",
       "fromLevel": 153,
-      "toLevel": 157,
+      "toLevel": 158,
+      "levels": 5
+    },
+    {
+      "name": "Ortaaz",
+      "fromLevel": 550,
+      "toLevel": 554,
       "levels": 4
     },
     {
@@ -100,21 +100,21 @@
       "levels": 4
     },
     {
-      "name": "Venom Hex",
-      "fromLevel": 144,
-      "toLevel": 148,
+      "name": "Zekills",
+      "fromLevel": 190,
+      "toLevel": 194,
       "levels": 4
+    },
+    {
+      "name": "Beledril",
+      "fromLevel": 301,
+      "toLevel": 304,
+      "levels": 3
     },
     {
       "name": "Oilim Den Store",
       "fromLevel": 328,
       "toLevel": 331,
-      "levels": 3
-    },
-    {
-      "name": "Ortaaz",
-      "fromLevel": 550,
-      "toLevel": 553,
       "levels": 3
     },
     {
@@ -124,9 +124,15 @@
       "levels": 3
     },
     {
-      "name": "Zekills",
-      "fromLevel": 190,
-      "toLevel": 193,
+      "name": "Venom Hex",
+      "fromLevel": 145,
+      "toLevel": 148,
+      "levels": 3
+    },
+    {
+      "name": "Vex Pendragon",
+      "fromLevel": 147,
+      "toLevel": 150,
       "levels": 3
     },
     {
@@ -136,15 +142,21 @@
       "levels": 2
     },
     {
+      "name": "Dounil",
+      "fromLevel": 257,
+      "toLevel": 259,
+      "levels": 2
+    },
+    {
       "name": "Five Strings",
       "fromLevel": 543,
       "toLevel": 545,
       "levels": 2
     },
     {
-      "name": "Kurokai",
-      "fromLevel": 209,
-      "toLevel": 211,
+      "name": "Ignatziel",
+      "fromLevel": 420,
+      "toLevel": 422,
       "levels": 2
     },
     {
@@ -154,21 +166,15 @@
       "levels": 2
     },
     {
-      "name": "Vex Pendragon",
-      "fromLevel": 146,
-      "toLevel": 148,
-      "levels": 2
+      "name": "Brage Hawk",
+      "fromLevel": 341,
+      "toLevel": 342,
+      "levels": 1
     },
     {
       "name": "Darem Leywin",
       "fromLevel": 465,
       "toLevel": 466,
-      "levels": 1
-    },
-    {
-      "name": "Dounil",
-      "fromLevel": 257,
-      "toLevel": 258,
       "levels": 1
     },
     {
@@ -178,15 +184,15 @@
       "levels": 1
     },
     {
-      "name": "Ignatziel",
-      "fromLevel": 420,
-      "toLevel": 421,
-      "levels": 1
-    },
-    {
       "name": "Kageneko",
       "fromLevel": 157,
       "toLevel": 158,
+      "levels": 1
+    },
+    {
+      "name": "Kallikantzaros",
+      "fromLevel": 121,
+      "toLevel": 122,
       "levels": 1
     },
     {
