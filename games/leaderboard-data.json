@@ -1,54 +1,60 @@
 {
-  "generatedAt": "2026-12-12T19:18:47.458Z",
+  "generatedAt": "2026-12-13T08:23:24.018Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
-      "name": "Vizhen Imperator",
-      "fromLevel": 216,
-      "toLevel": 241,
-      "levels": 25
-    },
-    {
       "name": "Queen of Yalahar",
-      "fromLevel": 351,
-      "toLevel": 374,
-      "levels": 23
+      "fromLevel": 353,
+      "toLevel": 377,
+      "levels": 24
     },
     {
       "name": "Soul Draconis",
       "fromLevel": 224,
-      "toLevel": 246,
-      "levels": 22
+      "toLevel": 248,
+      "levels": 24
     },
     {
-      "name": "Argon Astyn",
-      "fromLevel": 122,
-      "toLevel": 138,
-      "levels": 16
-    },
-    {
-      "name": "Juanimal",
-      "fromLevel": 181,
-      "toLevel": 192,
-      "levels": 11
-    },
-    {
-      "name": "Twiceapiece",
-      "fromLevel": 138,
-      "toLevel": 149,
-      "levels": 11
+      "name": "Vizhen Imperator",
+      "fromLevel": 220,
+      "toLevel": 244,
+      "levels": 24
     },
     {
       "name": "Impheriel",
       "fromLevel": 286,
-      "toLevel": 296,
-      "levels": 10
+      "toLevel": 299,
+      "levels": 13
+    },
+    {
+      "name": "Juanimal",
+      "fromLevel": 182,
+      "toLevel": 195,
+      "levels": 13
+    },
+    {
+      "name": "Argon Astyn",
+      "fromLevel": 126,
+      "toLevel": 138,
+      "levels": 12
+    },
+    {
+      "name": "Twiceapiece",
+      "fromLevel": 139,
+      "toLevel": 151,
+      "levels": 12
     },
     {
       "name": "Saige Willow",
       "fromLevel": 242,
-      "toLevel": 252,
+      "toLevel": 253,
+      "levels": 11
+    },
+    {
+      "name": "Juanny",
+      "fromLevel": 156,
+      "toLevel": 166,
       "levels": 10
     },
     {
@@ -56,12 +62,6 @@
       "fromLevel": 211,
       "toLevel": 221,
       "levels": 10
-    },
-    {
-      "name": "Juanny",
-      "fromLevel": 153,
-      "toLevel": 162,
-      "levels": 9
     },
     {
       "name": "Jail Shank",
@@ -76,9 +76,21 @@
       "levels": 6
     },
     {
+      "name": "Zekills",
+      "fromLevel": 190,
+      "toLevel": 196,
+      "levels": 6
+    },
+    {
       "name": "Kevin Duude",
       "fromLevel": 226,
       "toLevel": 231,
+      "levels": 5
+    },
+    {
+      "name": "Ortaaz",
+      "fromLevel": 550,
+      "toLevel": 555,
       "levels": 5
     },
     {
@@ -86,24 +98,6 @@
       "fromLevel": 153,
       "toLevel": 158,
       "levels": 5
-    },
-    {
-      "name": "Ortaaz",
-      "fromLevel": 550,
-      "toLevel": 554,
-      "levels": 4
-    },
-    {
-      "name": "Soggy Hands",
-      "fromLevel": 114,
-      "toLevel": 118,
-      "levels": 4
-    },
-    {
-      "name": "Zekills",
-      "fromLevel": 190,
-      "toLevel": 194,
-      "levels": 4
     },
     {
       "name": "Beledril",
@@ -124,9 +118,9 @@
       "levels": 3
     },
     {
-      "name": "Venom Hex",
-      "fromLevel": 145,
-      "toLevel": 148,
+      "name": "Soggy Hands",
+      "fromLevel": 115,
+      "toLevel": 118,
       "levels": 3
     },
     {
@@ -148,12 +142,6 @@
       "levels": 2
     },
     {
-      "name": "Five Strings",
-      "fromLevel": 543,
-      "toLevel": 545,
-      "levels": 2
-    },
-    {
       "name": "Ignatziel",
       "fromLevel": 420,
       "toLevel": 422,
@@ -163,6 +151,18 @@
       "name": "Nefroti Ironman",
       "fromLevel": 501,
       "toLevel": 503,
+      "levels": 2
+    },
+    {
+      "name": "Ranged Nightmare",
+      "fromLevel": 202,
+      "toLevel": 204,
+      "levels": 2
+    },
+    {
+      "name": "Venom Hex",
+      "fromLevel": 146,
+      "toLevel": 148,
       "levels": 2
     },
     {
@@ -181,6 +181,12 @@
       "name": "Dragoneri",
       "fromLevel": 106,
       "toLevel": 107,
+      "levels": 1
+    },
+    {
+      "name": "Five Strings",
+      "fromLevel": 544,
+      "toLevel": 545,
       "levels": 1
     },
     {
@@ -205,6 +211,12 @@
       "name": "Kurotsuki Neko",
       "fromLevel": 132,
       "toLevel": 133,
+      "levels": 1
+    },
+    {
+      "name": "Lazy Snorlax",
+      "fromLevel": 840,
+      "toLevel": 841,
       "levels": 1
     },
     {
