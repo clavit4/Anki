@@ -1,43 +1,31 @@
 {
-  "generatedAt": "2026-12-13T08:23:24.018Z",
+  "generatedAt": "2026-12-14T15:17:13.755Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
       "name": "Queen of Yalahar",
-      "fromLevel": 353,
-      "toLevel": 377,
-      "levels": 24
+      "fromLevel": 355,
+      "toLevel": 380,
+      "levels": 25
     },
     {
       "name": "Soul Draconis",
-      "fromLevel": 224,
-      "toLevel": 248,
-      "levels": 24
+      "fromLevel": 226,
+      "toLevel": 251,
+      "levels": 25
     },
     {
       "name": "Vizhen Imperator",
-      "fromLevel": 220,
-      "toLevel": 244,
-      "levels": 24
+      "fromLevel": 228,
+      "toLevel": 248,
+      "levels": 20
     },
     {
       "name": "Impheriel",
-      "fromLevel": 286,
-      "toLevel": 299,
-      "levels": 13
-    },
-    {
-      "name": "Juanimal",
-      "fromLevel": 182,
-      "toLevel": 195,
-      "levels": 13
-    },
-    {
-      "name": "Argon Astyn",
-      "fromLevel": 126,
-      "toLevel": 138,
-      "levels": 12
+      "fromLevel": 287,
+      "toLevel": 305,
+      "levels": 18
     },
     {
       "name": "Twiceapiece",
@@ -46,21 +34,27 @@
       "levels": 12
     },
     {
+      "name": "Juanimal",
+      "fromLevel": 185,
+      "toLevel": 196,
+      "levels": 11
+    },
+    {
+      "name": "Juanny",
+      "fromLevel": 157,
+      "toLevel": 168,
+      "levels": 11
+    },
+    {
       "name": "Saige Willow",
       "fromLevel": 242,
       "toLevel": 253,
       "levels": 11
     },
     {
-      "name": "Juanny",
-      "fromLevel": 156,
-      "toLevel": 166,
-      "levels": 10
-    },
-    {
-      "name": "Xuratis Thundershield",
-      "fromLevel": 211,
-      "toLevel": 221,
+      "name": "Zekills",
+      "fromLevel": 190,
+      "toLevel": 200,
       "levels": 10
     },
     {
@@ -70,21 +64,15 @@
       "levels": 7
     },
     {
-      "name": "The Lemon",
-      "fromLevel": 543,
-      "toLevel": 549,
-      "levels": 6
-    },
-    {
-      "name": "Zekills",
-      "fromLevel": 190,
-      "toLevel": 196,
-      "levels": 6
-    },
-    {
       "name": "Kevin Duude",
       "fromLevel": 226,
-      "toLevel": 231,
+      "toLevel": 233,
+      "levels": 7
+    },
+    {
+      "name": "Argon Astyn",
+      "fromLevel": 133,
+      "toLevel": 138,
       "levels": 5
     },
     {
@@ -95,9 +83,27 @@
     },
     {
       "name": "Queen Oreily",
-      "fromLevel": 153,
-      "toLevel": 158,
+      "fromLevel": 155,
+      "toLevel": 160,
       "levels": 5
+    },
+    {
+      "name": "Kallikantzaros",
+      "fromLevel": 121,
+      "toLevel": 125,
+      "levels": 4
+    },
+    {
+      "name": "Saruinz",
+      "fromLevel": 1044,
+      "toLevel": 1048,
+      "levels": 4
+    },
+    {
+      "name": "Xuratis Thundershield",
+      "fromLevel": 218,
+      "toLevel": 222,
+      "levels": 4
     },
     {
       "name": "Beledril",
@@ -106,21 +112,21 @@
       "levels": 3
     },
     {
+      "name": "Dounil",
+      "fromLevel": 257,
+      "toLevel": 260,
+      "levels": 3
+    },
+    {
+      "name": "Ignatziel",
+      "fromLevel": 420,
+      "toLevel": 423,
+      "levels": 3
+    },
+    {
       "name": "Oilim Den Store",
-      "fromLevel": 328,
-      "toLevel": 331,
-      "levels": 3
-    },
-    {
-      "name": "Saruinz",
-      "fromLevel": 1044,
-      "toLevel": 1047,
-      "levels": 3
-    },
-    {
-      "name": "Soggy Hands",
-      "fromLevel": 115,
-      "toLevel": 118,
+      "fromLevel": 330,
+      "toLevel": 333,
       "levels": 3
     },
     {
@@ -128,24 +134,6 @@
       "fromLevel": 147,
       "toLevel": 150,
       "levels": 3
-    },
-    {
-      "name": "Cococos",
-      "fromLevel": 293,
-      "toLevel": 295,
-      "levels": 2
-    },
-    {
-      "name": "Dounil",
-      "fromLevel": 257,
-      "toLevel": 259,
-      "levels": 2
-    },
-    {
-      "name": "Ignatziel",
-      "fromLevel": 420,
-      "toLevel": 422,
-      "levels": 2
     },
     {
       "name": "Nefroti Ironman",
@@ -160,6 +148,12 @@
       "levels": 2
     },
     {
+      "name": "Sad",
+      "fromLevel": 182,
+      "toLevel": 184,
+      "levels": 2
+    },
+    {
       "name": "Venom Hex",
       "fromLevel": 146,
       "toLevel": 148,
@@ -169,6 +163,12 @@
       "name": "Brage Hawk",
       "fromLevel": 341,
       "toLevel": 342,
+      "levels": 1
+    },
+    {
+      "name": "Cococos",
+      "fromLevel": 294,
+      "toLevel": 295,
       "levels": 1
     },
     {
@@ -196,21 +196,15 @@
       "levels": 1
     },
     {
-      "name": "Kallikantzaros",
-      "fromLevel": 121,
-      "toLevel": 122,
-      "levels": 1
-    },
-    {
       "name": "Kiluta Thundershield",
       "fromLevel": 254,
       "toLevel": 255,
       "levels": 1
     },
     {
-      "name": "Kurotsuki Neko",
-      "fromLevel": 132,
-      "toLevel": 133,
+      "name": "Kurokai",
+      "fromLevel": 211,
+      "toLevel": 212,
       "levels": 1
     },
     {
@@ -220,21 +214,21 @@
       "levels": 1
     },
     {
-      "name": "New Roz",
-      "fromLevel": 240,
-      "toLevel": 241,
-      "levels": 1
-    },
-    {
-      "name": "Powerhead",
-      "fromLevel": 203,
-      "toLevel": 204,
-      "levels": 1
-    },
-    {
       "name": "Shiraneko",
       "fromLevel": 128,
       "toLevel": 129,
+      "levels": 1
+    },
+    {
+      "name": "Soggy Hands",
+      "fromLevel": 117,
+      "toLevel": 118,
+      "levels": 1
+    },
+    {
+      "name": "The Lemon",
+      "fromLevel": 548,
+      "toLevel": 549,
       "levels": 1
     }
   ]
