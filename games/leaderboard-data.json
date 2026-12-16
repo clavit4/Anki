@@ -1,37 +1,37 @@
 {
-  "generatedAt": "2026-12-15T12:28:32.020Z",
+  "generatedAt": "2026-12-16T06:20:32.844Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
-      "name": "Queen of Yalahar",
-      "fromLevel": 358,
-      "toLevel": 384,
+      "name": "Soul Draconis",
+      "fromLevel": 232,
+      "toLevel": 258,
       "levels": 26
     },
     {
-      "name": "Soul Draconis",
-      "fromLevel": 229,
-      "toLevel": 255,
-      "levels": 26
+      "name": "Queen of Yalahar",
+      "fromLevel": 361,
+      "toLevel": 386,
+      "levels": 25
     },
     {
       "name": "Vizhen Imperator",
-      "fromLevel": 230,
-      "toLevel": 252,
-      "levels": 22
+      "fromLevel": 232,
+      "toLevel": 256,
+      "levels": 24
     },
     {
       "name": "Impheriel",
-      "fromLevel": 290,
-      "toLevel": 310,
-      "levels": 20
+      "fromLevel": 291,
+      "toLevel": 313,
+      "levels": 22
     },
     {
-      "name": "Juanny",
-      "fromLevel": 157,
-      "toLevel": 169,
-      "levels": 12
+      "name": "Zekills",
+      "fromLevel": 190,
+      "toLevel": 204,
+      "levels": 14
     },
     {
       "name": "Twiceapiece",
@@ -40,9 +40,9 @@
       "levels": 12
     },
     {
-      "name": "Zekills",
-      "fromLevel": 190,
-      "toLevel": 202,
+      "name": "Xuratis Thundershield",
+      "fromLevel": 218,
+      "toLevel": 230,
       "levels": 12
     },
     {
@@ -52,16 +52,16 @@
       "levels": 11
     },
     {
-      "name": "Saige Willow",
-      "fromLevel": 245,
-      "toLevel": 255,
-      "levels": 10
+      "name": "Juanny",
+      "fromLevel": 158,
+      "toLevel": 169,
+      "levels": 11
     },
     {
-      "name": "Xuratis Thundershield",
-      "fromLevel": 218,
-      "toLevel": 226,
-      "levels": 8
+      "name": "Saige Willow",
+      "fromLevel": 246,
+      "toLevel": 255,
+      "levels": 9
     },
     {
       "name": "Jail Shank",
@@ -72,14 +72,20 @@
     {
       "name": "Kevin Duude",
       "fromLevel": 227,
-      "toLevel": 233,
-      "levels": 6
+      "toLevel": 234,
+      "levels": 7
     },
     {
-      "name": "Ortaaz",
-      "fromLevel": 550,
-      "toLevel": 555,
+      "name": "Saruinz",
+      "fromLevel": 1045,
+      "toLevel": 1050,
       "levels": 5
+    },
+    {
+      "name": "Dounil",
+      "fromLevel": 257,
+      "toLevel": 261,
+      "levels": 4
     },
     {
       "name": "Kallikantzaros",
@@ -88,21 +94,9 @@
       "levels": 4
     },
     {
-      "name": "Queen Oreily",
-      "fromLevel": 156,
-      "toLevel": 160,
-      "levels": 4
-    },
-    {
       "name": "Ranged Nightmare",
       "fromLevel": 202,
       "toLevel": 206,
-      "levels": 4
-    },
-    {
-      "name": "Saruinz",
-      "fromLevel": 1045,
-      "toLevel": 1049,
       "levels": 4
     },
     {
@@ -118,15 +112,33 @@
       "levels": 3
     },
     {
-      "name": "Dounil",
-      "fromLevel": 257,
-      "toLevel": 260,
+      "name": "Ignatziel",
+      "fromLevel": 421,
+      "toLevel": 424,
+      "levels": 3
+    },
+    {
+      "name": "Lazy Snorlax",
+      "fromLevel": 840,
+      "toLevel": 843,
       "levels": 3
     },
     {
       "name": "Oilim Den Store",
       "fromLevel": 330,
       "toLevel": 333,
+      "levels": 3
+    },
+    {
+      "name": "Ortaaz",
+      "fromLevel": 552,
+      "toLevel": 555,
+      "levels": 3
+    },
+    {
+      "name": "Queen Oreily",
+      "fromLevel": 157,
+      "toLevel": 160,
       "levels": 3
     },
     {
@@ -148,28 +160,10 @@
       "levels": 2
     },
     {
-      "name": "Ignatziel",
-      "fromLevel": 421,
-      "toLevel": 423,
-      "levels": 2
-    },
-    {
-      "name": "Lazy Snorlax",
-      "fromLevel": 840,
-      "toLevel": 842,
-      "levels": 2
-    },
-    {
       "name": "Nefroti Ironman",
       "fromLevel": 501,
       "toLevel": 503,
       "levels": 2
-    },
-    {
-      "name": "Argon Astyn",
-      "fromLevel": 137,
-      "toLevel": 138,
-      "levels": 1
     },
     {
       "name": "Brage Hawk",
@@ -190,15 +184,9 @@
       "levels": 1
     },
     {
-      "name": "Kageneko",
-      "fromLevel": 157,
-      "toLevel": 158,
-      "levels": 1
-    },
-    {
-      "name": "Kiluta Thundershield",
-      "fromLevel": 254,
-      "toLevel": 255,
+      "name": "Five Strings",
+      "fromLevel": 545,
+      "toLevel": 546,
       "levels": 1
     },
     {
@@ -214,15 +202,9 @@
       "levels": 1
     },
     {
-      "name": "Shiraneko",
-      "fromLevel": 128,
-      "toLevel": 129,
-      "levels": 1
-    },
-    {
-      "name": "Soggy Hands",
-      "fromLevel": 117,
-      "toLevel": 118,
+      "name": "Nefroti Ironmonk",
+      "fromLevel": 151,
+      "toLevel": 152,
       "levels": 1
     },
     {
