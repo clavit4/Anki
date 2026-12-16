@@ -212,6 +212,20 @@ own site:
   entirely — `.clock-head` reverted to just the plain "Time left"
   label. `input.name`'s font-size went 15px → 20px.
 
+  Modified a fifth time (Dec 2026): mobile complaint that after ~2min
+  idle the OS turned the screen off and alarms stopped firing/chiming
+  (the page's JS/`setInterval` loop and Web Audio context get suspended
+  once the screen locks). Fixed with the Screen Wake Lock API
+  (`navigator.wakeLock.request('screen')`, requested once on load and
+  re-requested on every `visibilitychange` back to `'visible'` — the OS
+  releases the lock whenever the tab backgrounds, e.g. switching apps,
+  so a single request on load isn't enough). Silently no-ops where
+  unsupported (desktop browsers, older iOS Safari) rather than erroring
+  — the page's own on-page note was reworded from "keep this tab open
+  and your phone awake" to "keep this tab open — on supported browsers
+  we'll keep your screen awake too," since the manual phone-awake advice
+  is now only a fallback, not the only option.
+
 When a new version of either lands, or a brand-new third-party page is
 handed over, re-verify it's still side-effect-free (no
 `fetch`/`XMLHttpRequest`/external `<script src>`/`eval`) before

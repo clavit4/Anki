@@ -96,7 +96,7 @@
     <button id="stopAll">Stop all</button>
   </div>
   <div id="list"></div>
-  <div class="note">Keep this tab open and your phone awake, or the alarms can pause.</div>
+  <div class="note">Keep this tab open — on supported browsers we'll keep your screen awake too.</div>
 </main>
 <script>
 (function () {
@@ -427,6 +427,28 @@
   var saved = load();
   if (saved) { saved.forEach(function (c) { addTimer(c); }); }
   else { addTimer({ name: 'Ring', dur: 300, sound: 0 }); }
+
+  // Screen Wake Lock -- keeps the phone's screen from auto-locking
+  // while this tab stays open, so timers/alarms don't go silent after
+  // the OS's own screen-timeout (the user's actual complaint: sounds
+  // stopped firing once the screen turned off ~2min in). The lock is
+  // released by the OS whenever the tab goes into the background (e.g.
+  // switching apps), so it's re-acquired on every visibilitychange
+  // back to visible, not just once on load. Unsupported browsers
+  // (desktop, older iOS Safari) silently no-op -- the on-page note
+  // above still tells those users to keep the tab open manually.
+  var wakeLock = null;
+  function requestWakeLock() {
+    if (!('wakeLock' in navigator)) return;
+    navigator.wakeLock.request('screen').then(function (lock) {
+      wakeLock = lock;
+      wakeLock.addEventListener('release', function () { wakeLock = null; });
+    }).catch(function () {});
+  }
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') requestWakeLock();
+  });
+  requestWakeLock();
 })();
 </script>
 </body>
