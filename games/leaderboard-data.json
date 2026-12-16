@@ -1,20 +1,8 @@
 {
-  "generatedAt": "2026-12-16T06:20:32.844Z",
+  "generatedAt": "2026-12-16T17:47:13.448Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
-    {
-      "name": "Soul Draconis",
-      "fromLevel": 232,
-      "toLevel": 258,
-      "levels": 26
-    },
-    {
-      "name": "Queen of Yalahar",
-      "fromLevel": 361,
-      "toLevel": 386,
-      "levels": 25
-    },
     {
       "name": "Vizhen Imperator",
       "fromLevel": 232,
@@ -22,10 +10,22 @@
       "levels": 24
     },
     {
+      "name": "Queen of Yalahar",
+      "fromLevel": 363,
+      "toLevel": 386,
+      "levels": 23
+    },
+    {
+      "name": "Soul Draconis",
+      "fromLevel": 235,
+      "toLevel": 258,
+      "levels": 23
+    },
+    {
       "name": "Impheriel",
-      "fromLevel": 291,
+      "fromLevel": 293,
       "toLevel": 313,
-      "levels": 22
+      "levels": 20
     },
     {
       "name": "Zekills",
@@ -34,16 +34,16 @@
       "levels": 14
     },
     {
-      "name": "Twiceapiece",
-      "fromLevel": 139,
-      "toLevel": 151,
-      "levels": 12
-    },
-    {
       "name": "Xuratis Thundershield",
       "fromLevel": 218,
       "toLevel": 230,
       "levels": 12
+    },
+    {
+      "name": "Jail Shank",
+      "fromLevel": 99,
+      "toLevel": 110,
+      "levels": 11
     },
     {
       "name": "Juanimal",
@@ -53,21 +53,21 @@
     },
     {
       "name": "Juanny",
-      "fromLevel": 158,
+      "fromLevel": 159,
       "toLevel": 169,
-      "levels": 11
+      "levels": 10
     },
     {
       "name": "Saige Willow",
       "fromLevel": 246,
-      "toLevel": 255,
-      "levels": 9
+      "toLevel": 256,
+      "levels": 10
     },
     {
-      "name": "Jail Shank",
-      "fromLevel": 99,
-      "toLevel": 106,
-      "levels": 7
+      "name": "Twiceapiece",
+      "fromLevel": 141,
+      "toLevel": 151,
+      "levels": 10
     },
     {
       "name": "Kevin Duude",
@@ -76,21 +76,33 @@
       "levels": 7
     },
     {
+      "name": "Dounil",
+      "fromLevel": 257,
+      "toLevel": 262,
+      "levels": 5
+    },
+    {
       "name": "Saruinz",
       "fromLevel": 1045,
       "toLevel": 1050,
       "levels": 5
     },
     {
-      "name": "Dounil",
-      "fromLevel": 257,
-      "toLevel": 261,
-      "levels": 4
-    },
-    {
       "name": "Kallikantzaros",
       "fromLevel": 121,
       "toLevel": 125,
+      "levels": 4
+    },
+    {
+      "name": "Lazy Snorlax",
+      "fromLevel": 840,
+      "toLevel": 844,
+      "levels": 4
+    },
+    {
+      "name": "Queen Oreily",
+      "fromLevel": 157,
+      "toLevel": 161,
       "levels": 4
     },
     {
@@ -118,12 +130,6 @@
       "levels": 3
     },
     {
-      "name": "Lazy Snorlax",
-      "fromLevel": 840,
-      "toLevel": 843,
-      "levels": 3
-    },
-    {
       "name": "Oilim Den Store",
       "fromLevel": 330,
       "toLevel": 333,
@@ -133,12 +139,6 @@
       "name": "Ortaaz",
       "fromLevel": 552,
       "toLevel": 555,
-      "levels": 3
-    },
-    {
-      "name": "Queen Oreily",
-      "fromLevel": 157,
-      "toLevel": 160,
       "levels": 3
     },
     {
@@ -157,12 +157,6 @@
       "name": "Cococos",
       "fromLevel": 295,
       "toLevel": 297,
-      "levels": 2
-    },
-    {
-      "name": "Nefroti Ironman",
-      "fromLevel": 501,
-      "toLevel": 503,
       "levels": 2
     },
     {
@@ -199,6 +193,12 @@
       "name": "Kuroshikii",
       "fromLevel": 143,
       "toLevel": 144,
+      "levels": 1
+    },
+    {
+      "name": "Nefroti Ironman",
+      "fromLevel": 502,
+      "toLevel": 503,
       "levels": 1
     },
     {
