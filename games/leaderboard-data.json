@@ -1,73 +1,73 @@
 {
-  "generatedAt": "2026-12-16T17:47:13.448Z",
+  "generatedAt": "2026-12-17T04:43:28.176Z",
   "guild": "Above",
   "windowDays": 7,
   "leaderboard": [
     {
-      "name": "Vizhen Imperator",
-      "fromLevel": 232,
-      "toLevel": 256,
-      "levels": 24
-    },
-    {
       "name": "Queen of Yalahar",
-      "fromLevel": 363,
-      "toLevel": 386,
-      "levels": 23
+      "fromLevel": 364,
+      "toLevel": 390,
+      "levels": 26
     },
     {
       "name": "Soul Draconis",
-      "fromLevel": 235,
+      "fromLevel": 236,
+      "toLevel": 262,
+      "levels": 26
+    },
+    {
+      "name": "Vizhen Imperator",
+      "fromLevel": 234,
       "toLevel": 258,
-      "levels": 23
+      "levels": 24
     },
     {
       "name": "Impheriel",
       "fromLevel": 293,
-      "toLevel": 313,
-      "levels": 20
-    },
-    {
-      "name": "Zekills",
-      "fromLevel": 190,
-      "toLevel": 204,
-      "levels": 14
+      "toLevel": 316,
+      "levels": 23
     },
     {
       "name": "Xuratis Thundershield",
       "fromLevel": 218,
-      "toLevel": 230,
-      "levels": 12
+      "toLevel": 232,
+      "levels": 14
+    },
+    {
+      "name": "Zekills",
+      "fromLevel": 191,
+      "toLevel": 205,
+      "levels": 14
     },
     {
       "name": "Jail Shank",
       "fromLevel": 99,
-      "toLevel": 110,
-      "levels": 11
+      "toLevel": 112,
+      "levels": 13
     },
     {
       "name": "Juanimal",
-      "fromLevel": 186,
-      "toLevel": 197,
+      "fromLevel": 187,
+      "toLevel": 198,
       "levels": 11
     },
     {
       "name": "Juanny",
-      "fromLevel": 159,
+      "fromLevel": 160,
       "toLevel": 169,
-      "levels": 10
+      "levels": 9
     },
     {
       "name": "Saige Willow",
-      "fromLevel": 246,
+      "fromLevel": 247,
       "toLevel": 256,
-      "levels": 10
+      "levels": 9
     },
     {
       "name": "Twiceapiece",
-      "fromLevel": 141,
+      "fromLevel": 142,
       "toLevel": 151,
-      "levels": 10
+      "levels": 9
     },
     {
       "name": "Kevin Duude",
@@ -88,6 +88,18 @@
       "levels": 5
     },
     {
+      "name": "Beledril",
+      "fromLevel": 303,
+      "toLevel": 307,
+      "levels": 4
+    },
+    {
+      "name": "Ignatziel",
+      "fromLevel": 421,
+      "toLevel": 425,
+      "levels": 4
+    },
+    {
       "name": "Kallikantzaros",
       "fromLevel": 121,
       "toLevel": 125,
@@ -97,6 +109,12 @@
       "name": "Lazy Snorlax",
       "fromLevel": 840,
       "toLevel": 844,
+      "levels": 4
+    },
+    {
+      "name": "Oilim Den Store",
+      "fromLevel": 330,
+      "toLevel": 334,
       "levels": 4
     },
     {
@@ -118,28 +136,10 @@
       "levels": 4
     },
     {
-      "name": "Beledril",
-      "fromLevel": 303,
-      "toLevel": 306,
-      "levels": 3
-    },
-    {
-      "name": "Ignatziel",
-      "fromLevel": 421,
-      "toLevel": 424,
-      "levels": 3
-    },
-    {
-      "name": "Oilim Den Store",
-      "fromLevel": 330,
-      "toLevel": 333,
-      "levels": 3
-    },
-    {
-      "name": "Ortaaz",
-      "fromLevel": 552,
-      "toLevel": 555,
-      "levels": 3
+      "name": "Vex Pendragon",
+      "fromLevel": 147,
+      "toLevel": 151,
+      "levels": 4
     },
     {
       "name": "Sad",
@@ -148,15 +148,21 @@
       "levels": 3
     },
     {
-      "name": "Vex Pendragon",
-      "fromLevel": 147,
-      "toLevel": 150,
-      "levels": 3
-    },
-    {
       "name": "Cococos",
       "fromLevel": 295,
       "toLevel": 297,
+      "levels": 2
+    },
+    {
+      "name": "Kurokai",
+      "fromLevel": 211,
+      "toLevel": 213,
+      "levels": 2
+    },
+    {
+      "name": "Ortaaz",
+      "fromLevel": 553,
+      "toLevel": 555,
       "levels": 2
     },
     {
@@ -184,12 +190,6 @@
       "levels": 1
     },
     {
-      "name": "Kurokai",
-      "fromLevel": 211,
-      "toLevel": 212,
-      "levels": 1
-    },
-    {
       "name": "Kuroshikii",
       "fromLevel": 143,
       "toLevel": 144,
@@ -211,6 +211,12 @@
       "name": "The Lemon",
       "fromLevel": 548,
       "toLevel": 549,
+      "levels": 1
+    },
+    {
+      "name": "Willem Optimum",
+      "fromLevel": 175,
+      "toLevel": 176,
       "levels": 1
     }
   ]
